@@ -10,7 +10,7 @@ This repository introduces a reusable `/lybrary/` directory that can be dropped 
    - Drop raw agent-specific files under `/lybrary/agents/<model>/...`.
    - Copy reusable knowledge, prompts, or playbooks into the best-fit subfolder under `/lybrary/knowledge`, `/lybrary/practices`, `/lybrary/modules`, or `/lybrary/idea_space`.
    - Optionally add full methods (e.g., the BMaD Method) inside `/lybrary/modules/`.
-4. **Orient your agents.** Instruct your AI assistant to read `lybrary/lybrary_rules.md`. Most agents will crawl directories automatically, but explicit direction ensures they follow the intake ➜ normalization workflow.
+4. **Orient your agents.** Instruct your AI assistant to read `lybrary/lybrary.md` as well as `lybrary/lybrary_rules.md`. Most agents will crawl directories automatically, but explicit direction ensures they follow the intake ➜ normalization workflow.
 5. **Iterate during vibecoding.** As you and your agent generate new context, specs, or lessons learned, deposit them in the appropriate folder. Raw model-specific content always starts in `/lybrary/agents`, and normalized outputs live in knowledge, practices, or modules.
 
 ## Directory Reference
@@ -125,4 +125,5 @@ This repository introduces a reusable `/lybrary/` directory that can be dropped 
 - Distribution docs (`TODO` above) will be updated once the `/lybrary/` package is publicly accessible.
 - Additional module templates, status badge conventions, and example normalization prompts can be layered on as adoption grows.
 - Feedback on folder taxonomy or normalization prompts is welcome—capture ideas in `/lybrary/idea_space/` so others can iterate.
+
 
