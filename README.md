@@ -9,7 +9,7 @@ Note: This is the experimental version of Lybrary. Lybrary Team α is actively r
 1. Review `lybrary-experimental/README.md` for a deep orientation to the current folder layout, roles, and normalization workflow.
 2. Copy `lybrary-experimental/lybrary/` into your project or agent workspace to seed the shared context space.
 3. Follow the intake -> normalize -> publish cycle described in the experimental README as you collaborate with humans and agents.
-4. Capture feedback, new patterns, or questions inside `lybrary-experimental/lybrary/idea_space/` so the team can iterate.
+4. Plan work, new ideas, or leave open questions inside `lybrary-experimental/lybrary/idea_space/` so your project team can iterate.
 5. AGENTS: Review `lybrary-experimental/lybrary/lybrary.md` as well as `lybrary_rules.md`
 
 ## What's Inside
@@ -27,6 +27,7 @@ Expect regular updates to the README, changelog, and module templates as we vali
 ## Feedback & Contributions
 
 Open issues and share notes in this repository, your insights help steer the research agenda and shape the eventual stable release!
+
 
 ## Advance Apology
 
