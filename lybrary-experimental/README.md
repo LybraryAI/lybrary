@@ -4,12 +4,12 @@
 This repository introduces a reusable `/lybrary/` directory that can be dropped into any AI-assisted development workspace. It gives humans and agents a shared, well-structured home for Markdown documents, prompts, specs, and playbooks so context stays organized across experiments, sessions, and handoffs. Model-specific artefacts (e.g., Claude `skills.md`, Gemini instructions) land in `/lybrary/agents/`; normalization guidance then directs contributors to convert those files into model-agnostic knowledge elsewhere in the Lybrary.
 
 ## Quick Start
-1. **Obtain `/lybrary/`.** (Detailed distribution steps will be added once public: `TODO – add acquisition instructions when online`.)
+1. **Obtain `/lybrary/`.** (You can use `gh repo clone LybraryAI/lybrary` in your terminal, or your preferred method to obtain GitHub repos.)
 2. **Add the folder to your workspace.** Place `/lybrary/` inside the repository or local working directory so humans and agents can reference it.
 3. **Populate existing materials.**
    - Drop raw agent-specific files under `/lybrary/agents/<model>/...`.
-   - Copy reusable knowledge, prompts, or playbooks into the best-fit subfolder under `/lybrary/knowledge`, `/lybrary/practices`, `/lybrary/modules`, or `/lybrary/idea_space`.
-   - Optionally add full methods (e.g., the BMaD Method) inside `/lybrary/modules/`.
+   - Copy other markdown knowledge, prompts, or playbooks into the best-fit subfolder under `/lybrary/knowledge`, `/lybrary/practices`, `/lybrary/modules`, or `/lybrary/idea_space`. (Creating new sub-directories when needed)
+   - Optionally add full methods as modules (e.g., the BMaD Method) inside `/lybrary/modules/`.
 4. **Orient your agents.** Instruct your AI assistant to read `lybrary/lybrary.md` as well as `lybrary/lybrary_rules.md`. Most agents will crawl directories automatically, but explicit direction ensures they follow the intake ➜ normalization workflow.
 5. **Iterate during vibecoding.** As you and your agent generate new context, specs, or lessons learned, deposit them in the appropriate folder. Raw model-specific content always starts in `/lybrary/agents`, and normalized outputs live in knowledge, practices, or modules.
 
@@ -122,8 +122,11 @@ This repository introduces a reusable `/lybrary/` directory that can be dropped 
 - Encourage your agents to respect the intake workflow. Clear instructions reduce hallucinated structure and keep the Lybrary aligned with human expectations.
 
 ## Roadmap Notes
-- Distribution docs (`TODO` above) will be updated once the `/lybrary/` package is publicly accessible.
-- Additional module templates, status badge conventions, and example normalization prompts can be layered on as adoption grows.
-- Feedback on folder taxonomy or normalization prompts is welcome—capture ideas in `/lybrary/idea_space/` so others can iterate.
+- Additional module templates, and example normalization prompts will be layered on as adoption grows.
+- Feedback Processing -  Feedback on folder taxonomy or any other topic is welcome! Feel free to discuss any suggestions, changes, etc with us, on GitHub or via E-mail! You can find our Contact Information on our website: `https://lybrary.ai`
+- Study 001 - Devs interested in participating are highly appreciated! Again, please visit us at `https://lybrary.ai` for more information.
+- Preprint - Paper: Distill the findings into a preliminary research paper on “agent-aligned documentation systems” and publish the preliminary findings.
+- Iteration - Lybrary Team α is dedicated to collecting useful data about how agents and humans work with Lybrary to continously improve upon the base directory and ruleset
+- More coming soon, Stay tuned...
 
 
