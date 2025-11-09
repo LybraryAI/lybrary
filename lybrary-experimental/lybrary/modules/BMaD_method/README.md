@@ -17,5 +17,6 @@ A Pre-Packaged Slot for the BMaD (Breakdown, Make, Assess, Deliver) workflow so 
 ## Maintenance
 - Track revisions at the top of each file so teams can see when the method changes.
 - Archive superseded assets instead of deleting them; tag their status (`deprecated`, `experimental`) and point to the replacement.
-- Capture open questions or follow-up tasks in a `## Handoff` section to support ongoing research by the Lybrary Team alpha.
+
+
 
