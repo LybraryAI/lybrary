@@ -1,0 +1,17 @@
+{
+  "decision-review": {
+    "id": "lybrary/decision-review",
+    "version": "1.0.0",
+    "sha256": "bb99652e61437b52320dd915d744ece7773b4e03bde4e702e54eb2f450ef7807"
+  },
+  "evidence-labels": {
+    "id": "lybrary/evidence-labels",
+    "version": "1.0.0",
+    "sha256": "44a4c55e297bd3487db697da6194047497494b487b4e4b3e8d2ef8f83fede47d"
+  },
+  "handoff": {
+    "id": "lybrary/handoff",
+    "version": "1.1.0",
+    "sha256": "f7a5ffefdfb1ca80b3e9a864e9d854299c5324377598ab5646f23587d573183d"
+  }
+}

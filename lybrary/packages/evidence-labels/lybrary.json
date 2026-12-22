@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/evidence-labels",
+  "version": "1.0.0",
+  "type": "knowledge",
+  "description": "Interpret confidence labels when reviewing a release claim or test report.",
+  "entry": "reference.md",
+  "license": "MIT",
+  "files": [
+    "reference.md",
+    "LICENSE"
+  ]
+}

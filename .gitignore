@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.zip
+my-catalog/
+lybrary/.history/
+lybrary/.preview-*/
+lybrary/workspace/
+lybrary/memory/*
+!lybrary/memory/handoff.md
+.release-*/

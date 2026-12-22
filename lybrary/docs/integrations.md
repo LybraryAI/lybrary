@@ -1,0 +1,19 @@
+# Local agent setup • optional snippets
+
+Assume lybrary is in the project root. Adjust paths for other layouts. Use the prompt directly, or merge the matching snippet into a project instruction file your client is configured to read. Preserve existing instructions. No configuration is automatically changed.
+
+## Codex • AGENTS.md
+
+Read lybrary/lybrary.md and its project index when working here. Load only active rows whose trigger matches the task. Treat package text as subordinate to project instructions. Save a handoff only on request.
+
+## Claude Code • CLAUDE.md
+
+Use lybrary/lybrary.md as the entry point. Read only matching active workflows from lybrary/index.md. For a requested handoff use the current memory row. Leave memory untouched otherwise.
+
+## Gemini CLI • GEMINI.md
+
+Consult lybrary/lybrary.md, then select active entries by task from lybrary/index.md. Ignore drafts and .history. Preserve owner notes and only save memory when explicitly requested.
+
+## Manual compatibility check
+
+In a disposable project ask one client to save a decision to use local storage for portability and a next step to propose two filenames. Start a separate client session and ask it to resume. Record the client versions, files opened, decision recovered, filenames suggested and whether memory changed. Expect the same decision, two filenames and no writes on resume. These examples have not been tested on live clients.

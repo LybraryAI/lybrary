@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/decision-review",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Compare competing project decisions and identify which guidance applies.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ]
+}

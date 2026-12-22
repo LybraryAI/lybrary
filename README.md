@@ -1,38 +1,66 @@
-﻿# Lybrary Experimental (Early Access)
+# Lybrary Core
 
-Lybrary Experimental packages the evolving Lybrary knowledge system for AI-assisted teams. This top-level repository keeps the experimental `lybrary-experimental/` workspace available while the platform remains under active research and documentation.
+**Portable Markdown memory and skills for AI agents.** Version 0.5.0 · [MIT](LICENSE)
 
-Note: This is the experimental version of Lybrary. Lybrary Team α is actively researching and documenting the system while making it available as open-source "Early access."
+Lybrary keeps a project handoff, reusable instructions and reference material in a folder you can read and edit. An assistant with file access starts at [lybrary.md](lybrary/lybrary.md), checks the [index](lybrary/index.md) and opens the files relevant to the task. You decide when to save a checkpoint.
 
-## Quick Start
+## Try a handoff
 
-1. Review `lybrary-experimental/README.md` for a deep orientation to the current folder layout, roles, and normalization workflow.
-2. Copy `lybrary-experimental/lybrary/` into your project or agent workspace to seed the shared context space.
-3. Follow the intake -> normalize -> publish cycle described in the experimental README as you collaborate with humans and agents.
-4. Plan work, new ideas, or leave open questions inside `lybrary-experimental/lybrary/idea_space/` so your project team can iterate.
-5. AGENTS: Review `lybrary-experimental/lybrary/lybrary.md` as well as `lybrary_rules.md`
+1. [Download the repository](https://github.com/LybraryAI/lybrary/archive/refs/heads/main.zip) or clone it. Copy just the `lybrary/` folder into a project. If a folder already exists, back it up before [upgrading](lybrary/docs/hub.md).
+2. Open that project in an assistant that can read and write local files. Give it this prompt.
 
-## What's Inside
+   > Read lybrary/lybrary.md. Save a handoff for this project. We chose Markdown so the guide works offline. Next, propose two titles for the guide.
 
-- `lybrary-experimental/README.md` — source-of-truth documentation for the experimental Lybrary, updated frequently as we learn.
-- `lybrary-experimental/lybrary/` — portable directory of rules, knowledge, modules, and agent intake folders ready to drop into your workflows.
-- `lybrary-experimental/changelog-0.md` — running log of early changes and milestones.
+3. Inspect `lybrary/memory/handoff.md`. Start a fresh session in the same project and ask:
 
-## Research Status
+   > Read lybrary/lybrary.md and resume the last handoff.
 
-Lybrary Team α is continuing to refine usage guidance, improve the directory scaffolding, and expand examples while analyzing results from real-world sessions. In parallel, we are drafting a formal paper about the system to share our methodology and findings.
+The assistant should recover the decision and suggest two titles. The files provide context. Each assistant decides how to use it. See [agent setup](lybrary/docs/integrations.md) for optional project instructions.
 
-Expect regular updates to the README, changelog, and module templates as we validate new practices. Early adopters are encouraged to experiment, document what works, and surface gaps so the research can incorporate your experience.
+**Keep personal memory private.** The starter includes an empty, tracked checkpoint. Use a separate project copy for real work. Inspect changes before sharing any project or committing a populated handoff.
 
-## Feedback & Contributions
+## Included packages
 
-Open issues and share notes in this repository, your insights help steer the research agenda and shape the eventual stable release!
+| Package | Example request |
+| --- | --- |
+| [Handoff](lybrary/packages/handoff/SKILL.md) | Save the current decision, checks and next step for another session. |
+| [Decision Review](lybrary/packages/decision-review/SKILL.md) | Does a new proposal for cloud sync conflict with our offline requirement? |
+| [Evidence Labels](lybrary/packages/evidence-labels/reference.md) | Which release claims came from direct tests and which came from simulations? |
 
+## Optional CLI
 
-## Advance Apology
+The Markdown works offline on its own. For package management, use Node.js 22 or newer. There are no npm dependencies. From the repository root:
 
-Yes, we know there are a lot of README.md files, they are clearly titled on line 1 for AGENTS, and we are currently considering switching to a different naming convention for the per-directory README files. 
+```sh
+cd lybrary
+node tools/lybrary.mjs list
+node tools/lybrary.mjs validate
+node tools/lybrary.mjs search evidence
+```
 
-Apologies in advance for any trouble with human-readability on that. 
+### Build and query a local catalog
 
-- LTα
+Run these commands from inside `lybrary/`. The output folder must be new.
+
+```sh
+node tools/lybrary.mjs publish packages/decision-review packages/handoff --out ../my-catalog
+node tools/lybrary.mjs hub search decision --dir ../my-catalog
+node tools/lybrary.mjs hub check --dir ../my-catalog
+```
+
+Publishing writes ZIPs and a catalog to disk. Without `--dir`, hub commands expect a separate local server at `127.0.0.1:8033`. No server starts automatically. Update checks compare package versions only. Core upgrades are manual.
+
+## Guides
+
+- [Manage packages](lybrary/docs/management.md) — preview changes, enable skills and roll back the last operation.
+- [Author a skill](lybrary/docs/authoring.md) — add Markdown and describe when to use it.
+- [Publish a catalog](lybrary/docs/publishing.md) — create a release folder and review its contents.
+- [Use a local catalog](lybrary/docs/hub.md) — search, check and install packages.
+
+Review imported instructions before enabling them. A matching checksum confirms that the archive matches the catalog. It cannot establish the publisher’s identity.
+
+## Development
+
+Run `node tests/run.mjs` from a clean checkout. The publishing suite also needs a ZIP-capable `tar` such as bsdtar. Tests use temporary copies and simulated workflows. They do not call AI services.
+
+The [previous experimental layout](https://github.com/LybraryAI/lybrary/tree/6a987498805034c297140b4c140104a44dfd3253) remains available in Git history. If migrating from that version, start fresh and move reviewed materials over individually. Keep raw session transcripts outside the active index.

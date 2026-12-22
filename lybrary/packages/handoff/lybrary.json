@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/handoff",
+  "version": "1.1.0",
+  "type": "skill",
+  "description": "Save or resume a project checkpoint with owner notes preserved.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ]
+}

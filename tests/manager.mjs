@@ -1,0 +1,57 @@
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {spawnSync} from 'node:child_process'
+import assert from 'node:assert/strict'
+const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'Core 03 lab '))
+const root=path.join(tmp,'lybrary')
+const p=s=>path.join(root,s)
+const read=s=>fs.readFileSync(p(s),'utf8')
+let n=0
+function run(args,expected,fail=false){
+ const r=spawnSync(process.execPath,['tools/lybrary.mjs',...args],{cwd:root,encoding:'utf8'})
+ assert.equal(r.status,fail?1:0,r.stderr)
+ assert.match(r.stdout+r.stderr,expected)
+ console.log('PASS',++n,args[0],String(expected))
+}
+try{
+ fs.cpSync(new URL('../lybrary/',import.meta.url),root,{recursive:true})
+ const idx=read('index.md')
+ fs.appendFileSync(p('memory/handoff.md'),'Preserve this.')
+ const memory=read('memory/handoff.md')
+ run(['list'],/active lybrary\/handoff/)
+ run(['search','evidence'],/evidence-labels/)
+ const src=path.join(tmp,'sample')
+ fs.mkdirSync(src)
+ fs.writeFileSync(path.join(src,'SKILL.md'),'---\nname: sample\ndescription: Test\n---\nRead only.')
+ run(['install',src],/Preview only/)
+ assert(!fs.existsSync(p('packages/sample')))
+ run(['install',src,'--apply'],/inactive local\/sample/)
+ run(['install',src,'--apply'],/Already installed/,true)
+ run(['index','--apply'],/Applied/)
+ assert(read('index.md').includes('sample | skill | draft'))
+ run(['index','--apply'],/No changes/)
+ run(['enable','sample','--apply'],/\nactive local\/sample/)
+ run(['disable','sample','--apply'],/inactive local\/sample/)
+ run(['disable','handoff','--apply'],/Required/,true)
+ const v=path.join(tmp,'decision-review')
+ fs.cpSync(p('packages/decision-review'),v,{recursive:true})
+ const manifest=path.join(v,'lybrary.json')
+ const old=read('versions.json')
+ run(['update',v,'--apply'],/higher manifest/,true)
+ fs.writeFileSync(manifest,fs.readFileSync(manifest,'utf8').replace('1.0.0','1.1.0'))
+ run(['update',v,'--apply'],/1\.1\.0/)
+ assert.notEqual(old,read('versions.json'))
+ run(['rollback','--apply'],/Restore/)
+ assert.equal(old,read('versions.json'))
+ const notes=read('index.md')
+ fs.appendFileSync(p('index.md'),'\nOwner edit\n')
+ run(['rollback','--apply'],/state changed/,true)
+ fs.writeFileSync(p('index.md'),notes)
+ fs.appendFileSync(p('packages/decision-review/SKILL.md'),'keep this')
+ run(['update',v,'--apply'],/Local package changes/,true)
+ assert(read('packages/decision-review/SKILL.md').endsWith('keep this'))
+ assert.equal(memory,read('memory/handoff.md'))
+ assert(idx.includes('current'))
+ console.log(n,'manager checks passed, owner edits and memory preserved')
+}finally{fs.rmSync(tmp,{recursive:true,force:true})}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Lockfile digests cover the exact bytes in each bundled package.
+lybrary/packages/** -text -eol
+*.zip binary
+lybrary/packages/*/LICENSE whitespace=cr-at-eol
