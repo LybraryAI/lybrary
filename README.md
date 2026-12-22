@@ -1,6 +1,6 @@
 # Lybrary Core
 
-**Portable Markdown memory and skills for AI agents.** Version 0.5.1 · [MIT](LICENSE)
+**Portable Markdown memory and skills for AI agents.** Version 0.6.0 · [MIT](LICENSE)
 
 Lybrary keeps a project handoff, reusable instructions and reference material in a folder you can read and edit. An assistant with file access starts at [lybrary.md](lybrary/lybrary.md), checks the [index](lybrary/index.md) and opens the files relevant to the task. You decide when to save a checkpoint.
 
@@ -27,16 +27,31 @@ The assistant should recover the decision and suggest two titles. The files prov
 | [Decision Review](lybrary/packages/decision-review/SKILL.md) | Does a new proposal for cloud sync conflict with our offline requirement? |
 | [Evidence Labels](lybrary/packages/evidence-labels/reference.md) | Which release claims came from direct tests and which came from simulations? |
 
+## Ask your agent
+
+With Node.js 22+ and an assistant that can run commands, try this from your project:
+
+> Read lybrary/lybrary.md. Find a skill to write a changelog and show me its instructions before installing anything.
+
+> Install Release Notes, review the installed files and enable it for this project.
+
+The assistant interprets your request. The CLI searches keywords, checks archive integrity and reports whether the skill is active. See the [agent workflow](lybrary/docs/agent.md) and [short CLI guide](lybrary/docs/quickstart.md).
+
 ## Optional CLI
 
 The Markdown works offline on its own. For package management, use Node.js 22 or newer. There are no npm dependencies. From the repository root:
 
 ```sh
 cd lybrary
-node tools/lybrary.mjs list
-node tools/lybrary.mjs validate
-node tools/lybrary.mjs search evidence
+node . search changelog
+node . info release-notes
+node . install release-notes --dry-run
+node . install release-notes
+node . enable release-notes
+node . check
 ```
+
+Short commands apply changes immediately. Use `--dry-run` for previews. Installation leaves the package inactive until you enable it. Add `--offline` to use the included catalog or `--json` for structured output. The older `node tools/lybrary.mjs` interface still previews managed changes unless you pass `--apply`.
 
 ### Build and query a local catalog
 

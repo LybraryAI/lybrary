@@ -11,3 +11,4 @@ lybrary/workspace/
 lybrary/memory/*
 !lybrary/memory/handoff.md
 .release-*/
+!lybrary/catalog/*.zip

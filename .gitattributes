@@ -3,3 +3,4 @@
 lybrary/packages/** -text -eol
 *.zip binary
 lybrary/packages/*/LICENSE whitespace=cr-at-eol
+lybrary/lybrary text eol=lf

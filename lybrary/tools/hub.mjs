@@ -10,7 +10,7 @@ import {validate} from './validate.mjs'
 const help='hub search [TEXT] | hub check | hub install OWNER/NAME | hub update OWNER/NAME [--apply] [--dir LOCAL_FOLDER]'
 const slug=/^[a-z0-9]+(-[a-z0-9]+)*$/
 const hash=b=>createHash('sha256').update(b).digest('hex')
-async function load(dir,file,max){
+export async function load(dir,file,max){
  if(dir){
   assert(!/^(?:[\\/]{2}|[a-z]+:\/\/)/i.test(dir),'Use a local directory')
   const target=path.join(dir,file),s=fs.lstatSync(target)
@@ -30,7 +30,7 @@ async function load(dir,file,max){
 }
 // Accept only Lybrary's stored ZIP profile. Check paths before writing, then
 // re-publish in isolation and compare the entire archive and manifest.
-function unpack(buf,r,tmp){
+export function unpack(buf,r,tmp){
  assert(buf.length===r.bytes&&hash(buf)===r.sha256,'Archive size or checksum mismatch')
  const name=r.id.split('/')[1],dir=path.join(tmp,name)
  fs.mkdirSync(dir)

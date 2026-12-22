@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "id": "lybrary/decision-review",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Compare competing project decisions and identify which guidance applies.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--decision-review-1.0.0.zip",
+      "bytes": 2820,
+      "sha256": "ad45fe76e10b4c4b815534fd03a81767d63d38391fcef10e356b1ce451d0e982"
+    },
+    {
+      "id": "lybrary/evidence-labels",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "knowledge",
+      "description": "Interpret confidence labels when reviewing a release claim or test report.",
+      "license": "MIT",
+      "entry": "reference.md",
+      "files": [
+        "LICENSE",
+        "lybrary.json",
+        "reference.md"
+      ],
+      "filename": "lybrary--evidence-labels-1.0.0.zip",
+      "bytes": 2642,
+      "sha256": "e3894fa7987452534acd06d43c9c7a99604c3eb8537bc2508fae6e97d383eea1"
+    },
+    {
+      "id": "lybrary/handoff",
+      "publisher": "lybrary",
+      "version": "1.1.0",
+      "type": "skill",
+      "description": "Save or resume a project checkpoint with owner notes preserved.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--handoff-1.1.0.zip",
+      "bytes": 3728,
+      "sha256": "f22ad9ab67f0266c8eab9e0ac68b0084fa6036a387e03aa6dd46ea019c3e4c32"
+    },
+    {
+      "id": "lybrary/release-notes",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Turn a change list into release notes with migration steps and verified fixes.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--release-notes-1.0.0.zip",
+      "bytes": 2646,
+      "sha256": "492d33efc83a860906848e336f5307ec15667003b41fa35f5f844321610975e9"
+    }
+  ]
+}

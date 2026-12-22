@@ -17,3 +17,5 @@ Consult lybrary/lybrary.md, then select active entries by task from lybrary/inde
 ## Manual compatibility check
 
 In a disposable project ask one client to save a decision to use local storage for portability and a next step to propose two filenames. Start a separate client session and ask it to resume. Record the client versions, files opened, decision recovered, filenames suggested and whether memory changed. Expect the same decision, two filenames and no writes on resume. These examples have not been tested on live clients.
+
+For natural skill discovery, add this line to your project instructions: For requests to find or manage skills, follow lybrary/docs/agent.md using the bundled CLI.
