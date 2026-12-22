@@ -1,6 +1,6 @@
 # Lybrary Core
 
-**Portable Markdown memory and skills for AI agents.** Version 0.5.0 · [MIT](LICENSE)
+**Portable Markdown memory and skills for AI agents.** Version 0.5.1 · [MIT](LICENSE)
 
 Lybrary keeps a project handoff, reusable instructions and reference material in a folder you can read and edit. An assistant with file access starts at [lybrary.md](lybrary/lybrary.md), checks the [index](lybrary/index.md) and opens the files relevant to the task. You decide when to save a checkpoint.
 
@@ -48,14 +48,14 @@ node tools/lybrary.mjs hub search decision --dir ../my-catalog
 node tools/lybrary.mjs hub check --dir ../my-catalog
 ```
 
-Publishing writes ZIPs and a catalog to disk. Without `--dir`, hub commands expect a separate local server at `127.0.0.1:8033`. No server starts automatically. Update checks compare package versions only. Core upgrades are manual.
+Publishing writes ZIPs and a catalog to disk. Without `--dir`, hub commands use the [public catalog](https://lybrary.ai/#packages). Try `node tools/lybrary.mjs hub search release`. Update checks compare package versions only. Core upgrades are manual.
 
 ## Guides
 
 - [Manage packages](lybrary/docs/management.md) — preview changes, enable skills and roll back the last operation.
 - [Author a skill](lybrary/docs/authoring.md) — add Markdown and describe when to use it.
 - [Publish a catalog](lybrary/docs/publishing.md) — create a release folder and review its contents.
-- [Use a local catalog](lybrary/docs/hub.md) — search, check and install packages.
+- [Use the public or offline catalog](lybrary/docs/hub.md) — search, check and install packages.
 
 Review imported instructions before enabling them. A matching checksum confirms that the archive matches the catalog. It cannot establish the publisher’s identity.
 

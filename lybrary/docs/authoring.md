@@ -1,4 +1,4 @@
-# Build a Lybrary package • Core 0.5.0
+# Build a Lybrary package • Core 0.5.1
 
 Read lybrary.md for normal use. No software is required to use the Markdown. The optional local validator requires Node 22 or newer. From the lybrary directory run `node tools/validate.mjs`. A nonzero exit means the first structural problem needs attention.
 

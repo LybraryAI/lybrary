@@ -1,4 +1,4 @@
-# Lybrary Core 0.5.0
+# Lybrary Core 0.5.1
 
 Only reviewed active index rows enable packages. See docs/authoring.md only for package authoring. Start here in each session. Paths are relative to this folder.
 

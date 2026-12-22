@@ -17,7 +17,7 @@ async function load(dir,file,max){
   assert(s.isFile()&&s.size<=max,'Invalid catalog file')
   return fs.readFileSync(target)
  }
- const res=await fetch('http://127.0.0.1:8033/catalog/'+file,{redirect:'error',signal:AbortSignal.timeout(10000)})
+ const res=await fetch('https://lybrary.ai/catalog/'+file,{redirect:'error',signal:AbortSignal.timeout(10000)})
  assert(res.ok,'Catalog returned '+res.status)
  const chunks=[]
  let length=0

@@ -1,4 +1,4 @@
-# Lybrary Core 0.5.0 • local package management
+# Lybrary Core 0.5.1 • local package management
 
 The Markdown library works offline without Node. For management, use Node 22+ and run these commands inside lybrary. A preview creates a disposable staging directory and leaves the installation unchanged. Close other writers before applying a change.
 

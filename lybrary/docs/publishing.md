@@ -1,4 +1,4 @@
-# Publish locally • Core 0.5.0
+# Publish locally • Core 0.5.1
 
 Use Node 22+ from the lybrary folder. No credentials, registry or internet connection are required. The command creates files on your computer. It never uploads them.
 

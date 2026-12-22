@@ -160,4 +160,4 @@ function run(){
  }finally{fs.rmSync(stage,{recursive:true,force:true})}
 }
 import {hub} from './hub.mjs'
-try{if(cmd==='hub')await hub(process.argv.slice(3),root,newer);else run()}catch(e){console.error('ERROR:',e.message==='fetch failed'?'Local catalog unavailable. Start the preview or use --dir FOLDER.':e.message);process.exitCode=1}
+try{if(cmd==='hub')await hub(process.argv.slice(3),root,newer);else run()}catch(e){console.error('ERROR:',e.message==='fetch failed'?'Cannot reach lybrary.ai. Check your connection or use --dir FOLDER.':e.message);process.exitCode=1}
