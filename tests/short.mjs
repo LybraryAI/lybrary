@@ -17,7 +17,7 @@ try{
  fs.cpSync(new URL('../lybrary/',import.meta.url),tmp,{recursive:true})
  const index=fs.readFileSync(p('index.md'))
  assert.equal(run('search changelog')[0].id,'lybrary/release-notes')
- assert.equal(run('find release notes').length,1)
+ assert.equal(run('find release notes')[0].id,'lybrary/release-notes')
  assert.equal(run('search unicorn').length,0)
  assert.match(run('info release-notes').body,/Draft a release/)
  assert.equal(run('list').length,3)

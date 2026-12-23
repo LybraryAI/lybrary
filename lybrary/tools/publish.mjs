@@ -57,6 +57,7 @@ export function prepare(dir){
  const zip=archive(entries)
  const filename=owner+'--'+name+'-'+version+'.zip'
  const record={id,publisher,version,type,description:m.description,license:m.license,entry,files,filename,bytes:zip.length,sha256:createHash('sha256').update(zip).digest('hex')}
+ for(const key of ['keywords','use_when','avoid_when','compatible_with'])if(Object.hasOwn(m,key))record[key]=m[key]
  return {record,zip}
 }
 export function publish(args){

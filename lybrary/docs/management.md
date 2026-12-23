@@ -1,4 +1,4 @@
-# Lybrary Core 0.6.0 • local package management
+# Lybrary Core 1.0.0 • local package management
 
 The Markdown library works offline without Node. For management, use Node 22+ and run these commands inside lybrary. A preview creates a disposable staging directory and leaves the installation unchanged. Close other writers before applying a change.
 
@@ -39,7 +39,7 @@ The manager backs up packages, index.md and versions.json in .history before app
 
 ## Moving from 0.2
 
-Keep the old folder intact. Start from a clean 0.6 copy. Transfer reviewed custom packages without replacing bundled ones. Run index and selectively enable them. Copy project memory separately after checking the marker format. Restore custom index rules and triggers manually, then validate. Always distribute a clean archive.
+See [migration and recovery](migration.md).
 
 ## Agent setup
 

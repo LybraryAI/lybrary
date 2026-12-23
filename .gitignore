@@ -5,6 +5,9 @@ Thumbs.db
 .env.*
 *.zip
 my-catalog/
+.lybrary-backup-*/
+.lybrary-stage-*/
+lybrary/.pending/
 lybrary/.history/
 lybrary/.preview-*/
 lybrary/workspace/
@@ -12,3 +15,12 @@ lybrary/memory/*
 !lybrary/memory/handoff.md
 .release-*/
 !lybrary/catalog/*.zip
+
+lybrary/sources.json
+lybrary/retrieval.jsonl
+
+lybrary/project-index.json
+
+lybrary/.lookup-v1*
+
+lybrary/.seen-*

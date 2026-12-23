@@ -1,5 +1,7 @@
 # Local agent setup • optional snippets
 
+From the project directory run `node ./lybrary setup --target codex`. Review the proposed block before adding `--apply`. Choose `claude` or `gemini` for their respective files. To reverse the change preview with `--remove` and apply with `--remove --apply`. Existing managed text that has been edited requires manual review. Print the manual instructions with `node ./lybrary setup --manual`. Check that your client loads the chosen file in its next session.
+
 Assume lybrary is in the project root. Adjust paths for other layouts. Use the prompt directly, or merge the matching snippet into a project instruction file your client is configured to read. Preserve existing instructions. No configuration is automatically changed.
 
 ## Codex • AGENTS.md

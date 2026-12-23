@@ -1,3 +1,4 @@
+import {settings} from './settings.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -53,9 +54,13 @@ export function unpack(buf,r,tmp){
  return dir
 }
 export async function hub(args,root,newer){
+ const online=args.at(-1)==='--online'
+ if(online)args.pop()
+ assert(!online||settings(path.dirname(path.resolve(root))).allowOnline,'Online disabled by project config')
  const opt=args.indexOf('--dir')
+ assert(!online||opt===-1,help)
  if(opt!==-1)assert(opt===args.length-2&&args.at(-1)&&!args.at(-1).startsWith('--'),help)
- const dir=opt===-1?null:args.splice(opt,2)[1]
+ const dir=opt===-1?(online?null:path.join(root,'catalog')):args.splice(opt,2)[1]
  const [op,id,flag]=args
  const change=['install','update'].includes(op)
  assert(change?args.length>=2&&args.length<=3&&(!flag||flag==='--apply'):op==='search'?args.length<=2:op==='check'&&args.length===1,help)

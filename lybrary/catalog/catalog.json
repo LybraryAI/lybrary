@@ -68,6 +68,658 @@
       "filename": "lybrary--release-notes-1.0.0.zip",
       "bytes": 2646,
       "sha256": "492d33efc83a860906848e336f5307ec15667003b41fa35f5f844321610975e9"
+    },
+    {
+      "id": "lybrary/code-review",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Review a patch for regressions and missing tests.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--code-review-1.0.0.zip",
+      "bytes": 2691,
+      "sha256": "a19b38777bd39b1234769c437b14a757bd713c2c07d8560e4b55488f226eb80b",
+      "keywords": [
+        "diff",
+        "pull",
+        "request",
+        "regression",
+        "changeset"
+      ],
+      "use_when": [
+        "Review a patch for regressions and missing tests.",
+        "A default changed from nullish coalescing to logical OR."
+      ],
+      "avoid_when": [
+        "style formatting"
+      ]
+    },
+    {
+      "id": "lybrary/debugging",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Isolate a reproducible failure using controlled experiments.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--debugging-1.0.0.zip",
+      "bytes": 2699,
+      "sha256": "4bb1dd0168be627143df54a0d6086919a7ecce3e772aa4b9f9a5fcabb9008d2a",
+      "keywords": [
+        "bug",
+        "crash",
+        "diagnose",
+        "error",
+        "failing"
+      ],
+      "use_when": [
+        "Isolate a reproducible failure using controlled experiments.",
+        "Import fails only on the second run."
+      ],
+      "avoid_when": [
+        "feature design"
+      ]
+    },
+    {
+      "id": "lybrary/refactoring",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Split complex functions while preserving behavior.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--refactoring-1.0.0.zip",
+      "bytes": 2714,
+      "sha256": "f800079273f42495fb853367dbf87526a8561c43896c4607cedc38f606941140",
+      "keywords": [
+        "refactor",
+        "simplify",
+        "complexity",
+        "cleanup"
+      ],
+      "use_when": [
+        "Split complex functions while preserving behavior.",
+        "A price function also increments an audit counter."
+      ],
+      "avoid_when": [
+        "rewrite requirements"
+      ]
+    },
+    {
+      "id": "lybrary/api-design",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Define a stable API contract for callers and maintainers.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--api-design-1.0.0.zip",
+      "bytes": 2673,
+      "sha256": "1d4374fbd75083878223748832937cdd2b34c1563866ee5c77b6a9bcea31ec54",
+      "keywords": [
+        "endpoint",
+        "rest",
+        "pagination",
+        "schema",
+        "response"
+      ],
+      "use_when": [
+        "Define a stable API contract for callers and maintainers.",
+        "Events share a timestamp across pages."
+      ],
+      "avoid_when": [
+        "visual layout"
+      ]
+    },
+    {
+      "id": "lybrary/test-plan",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Select high-value tests for a proposed feature.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--test-plan-1.0.0.zip",
+      "bytes": 2625,
+      "sha256": "72a4d4bb9ff3ee88738d38b1460ae530cc100d3fcf6999605e478986b09f4bd7",
+      "keywords": [
+        "qa",
+        "testing",
+        "coverage",
+        "edge",
+        "cases"
+      ],
+      "use_when": [
+        "Select high-value tests for a proposed feature.",
+        "A draft autosaves after inactivity."
+      ],
+      "avoid_when": [
+        "performance profiling"
+      ]
+    },
+    {
+      "id": "lybrary/accessibility",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Check keyboard navigation, focus and accessible names.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--accessibility-1.0.0.zip",
+      "bytes": 2742,
+      "sha256": "e011a021d4640664ae42511b0fe68ca8323c6620cb5eca7e8bf15e275dd816b1",
+      "keywords": [
+        "a11y",
+        "keyboard",
+        "focus",
+        "screen",
+        "reader",
+        "modal"
+      ],
+      "use_when": [
+        "Check keyboard navigation, focus and accessible names.",
+        "A dialog closes and focus returns to the page body."
+      ],
+      "avoid_when": [
+        "color branding"
+      ]
+    },
+    {
+      "id": "lybrary/ui-critique",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Assess visual hierarchy against the primary user task.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--ui-critique-1.0.0.zip",
+      "bytes": 2663,
+      "sha256": "126665ebd48f59edc9dab84c3625f26a02e045c1a9410622df6a836ce02e458b",
+      "keywords": [
+        "interface",
+        "layout",
+        "visual",
+        "design",
+        "typography"
+      ],
+      "use_when": [
+        "Assess visual hierarchy against the primary user task.",
+        "A decorative chart dominates a checkout screen."
+      ],
+      "avoid_when": [
+        "backend logic"
+      ]
+    },
+    {
+      "id": "lybrary/responsive-layout",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Diagnose content overflow and narrow-screen layout failures.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--responsive-layout-1.0.0.zip",
+      "bytes": 2770,
+      "sha256": "c654822d405e6da0bdc797f3313639bb249fbbf6075ff16592c668006da2d1ed",
+      "keywords": [
+        "mobile",
+        "viewport",
+        "breakpoint",
+        "responsive",
+        "grid"
+      ],
+      "use_when": [
+        "Diagnose content overflow and narrow-screen layout failures.",
+        "A grid tracks the width of a long filename."
+      ],
+      "avoid_when": [
+        "native apps"
+      ]
+    },
+    {
+      "id": "lybrary/saas-onboarding",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Guide a new SaaS user to a first useful result.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--saas-onboarding-1.0.0.zip",
+      "bytes": 2703,
+      "sha256": "ad849373f59710019699753d01cf5c2ce5c8237f2bb1acf1fd1603cdb5fa51c4",
+      "keywords": [
+        "activation",
+        "onboarding",
+        "signup",
+        "subscription",
+        "product"
+      ],
+      "use_when": [
+        "Guide a new SaaS user to a first useful result.",
+        "A user must invite colleagues before drafting a page."
+      ],
+      "avoid_when": [
+        "payment processing"
+      ]
+    },
+    {
+      "id": "lybrary/startup-validation",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Test a product assumption with interviews and observable commitments.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--startup-validation-1.0.0.zip",
+      "bytes": 2850,
+      "sha256": "6456e50149800bd7643a62af278252bf128c104cd6a9579af0057dcd26a67fbf",
+      "keywords": [
+        "startup",
+        "demand",
+        "idea",
+        "validation",
+        "customer",
+        "interview"
+      ],
+      "use_when": [
+        "Test a product assumption with interviews and observable commitments.",
+        "Five teams praise a demo but nobody schedules a pilot."
+      ],
+      "avoid_when": [
+        "forecast valuation"
+      ]
+    },
+    {
+      "id": "lybrary/competitor-analysis",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Compare competing products on one buyer workflow.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--competitor-analysis-1.0.0.zip",
+      "bytes": 2786,
+      "sha256": "e5ac8838445577d35b6f466c8bbdee5710cf45884a997d8e2fdd7c401629b23a",
+      "keywords": [
+        "competitor",
+        "alternative",
+        "comparison",
+        "market",
+        "research"
+      ],
+      "use_when": [
+        "Compare competing products on one buyer workflow.",
+        "A feature appears on a pricing page but cannot be tested."
+      ],
+      "avoid_when": [
+        "sales forecast"
+      ]
+    },
+    {
+      "id": "lybrary/source-evaluation",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Trace claims to original sources and assess evidence quality.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--source-evaluation-1.0.0.zip",
+      "bytes": 2746,
+      "sha256": "b9f68b85d1329769f37c9ab6153bd1e18edb00f3ff9eaaaf27c2c3284650728d",
+      "keywords": [
+        "citations",
+        "sources",
+        "credibility",
+        "provenance",
+        "fact",
+        "checking"
+      ],
+      "use_when": [
+        "Trace claims to original sources and assess evidence quality.",
+        "Three articles quote one survey."
+      ],
+      "avoid_when": [
+        "creative fiction"
+      ]
+    },
+    {
+      "id": "lybrary/literature-review",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Organize a reproducible literature search and synthesis.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--literature-review-1.0.0.zip",
+      "bytes": 2773,
+      "sha256": "343fd3469030253d8b797edf3932f201ad52345cbd127745918c87b5ff28cbcc",
+      "keywords": [
+        "papers",
+        "literature",
+        "studies",
+        "research",
+        "synthesis"
+      ],
+      "use_when": [
+        "Organize a reproducible literature search and synthesis.",
+        "Two papers report the same cohort at different follow-ups."
+      ],
+      "avoid_when": [
+        "opinion writing"
+      ]
+    },
+    {
+      "id": "lybrary/meeting-synthesis",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Extract decisions, owners and open questions from meeting notes.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--meeting-synthesis-1.0.0.zip",
+      "bytes": 2798,
+      "sha256": "86c0855f5e20f919e2b336a3c08d9723ce07abc3378adbbb2e18422731b37aeb",
+      "keywords": [
+        "meeting",
+        "transcript",
+        "minutes",
+        "actions"
+      ],
+      "use_when": [
+        "Extract decisions, owners and open questions from meeting notes.",
+        "A speaker says someone should send a demo Friday."
+      ],
+      "avoid_when": [
+        "verbatim transcription"
+      ]
+    },
+    {
+      "id": "lybrary/project-planning",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Turn a deliverable into testable milestones and dependencies.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--project-planning-1.0.0.zip",
+      "bytes": 2810,
+      "sha256": "47c9fe2d84460897d8f8df224ec01407f86fb5d19f66d964bbc1b4a5bab9faf6",
+      "keywords": [
+        "roadmap",
+        "milestone",
+        "dependency",
+        "planning",
+        "schedule"
+      ],
+      "use_when": [
+        "Turn a deliverable into testable milestones and dependencies.",
+        "A demo needs imported records but the export format is unsettled."
+      ],
+      "avoid_when": [
+        "time tracking"
+      ]
+    },
+    {
+      "id": "lybrary/technical-writing",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Write a reproducible procedure for a specific reader.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--technical-writing-1.0.0.zip",
+      "bytes": 2746,
+      "sha256": "22fc2260d05cf8078849354ce0cc97708deb32d2241315bd1d07ac2c61508159",
+      "keywords": [
+        "tutorial",
+        "docs",
+        "documentation",
+        "instructions",
+        "guide"
+      ],
+      "use_when": [
+        "Write a reproducible procedure for a specific reader.",
+        "A guide says to run the app after setup."
+      ],
+      "avoid_when": [
+        "marketing slogans"
+      ]
+    },
+    {
+      "id": "lybrary/copy-editing",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Tighten prose while preserving meaning and uncertainty.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--copy-editing-1.0.0.zip",
+      "bytes": 2658,
+      "sha256": "e79848b969986eb291d2e5c007d81d5bfc195bbb8929e78af3754c89e16a32d3",
+      "keywords": [
+        "editing",
+        "rewrite",
+        "concise",
+        "tone",
+        "grammar"
+      ],
+      "use_when": [
+        "Tighten prose while preserving meaning and uncertainty.",
+        "The original says a feature may reduce delays by up to ten minutes."
+      ],
+      "avoid_when": [
+        "translation"
+      ]
+    },
+    {
+      "id": "lybrary/prompt-evaluation",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Measure prompt quality with repeatable comparison cases.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--prompt-evaluation-1.0.0.zip",
+      "bytes": 2813,
+      "sha256": "7120a1050a9aea6f5298035434a6ccf7bd7ad12b80c25bd1d913496ca99a4b3b",
+      "keywords": [
+        "prompt",
+        "eval",
+        "benchmark",
+        "agent",
+        "rubric"
+      ],
+      "use_when": [
+        "Measure prompt quality with repeatable comparison cases.",
+        "One variant answers every question while another flags missing evidence."
+      ],
+      "avoid_when": [
+        "model training"
+      ]
+    },
+    {
+      "id": "lybrary/incident-review",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Reconstruct a service disruption and assign prevention work.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--incident-review-1.0.0.zip",
+      "bytes": 2811,
+      "sha256": "215028b4c029bea65530741e529018513a6e28d106b4bc6af08bbf086fdaad9e",
+      "keywords": [
+        "outage",
+        "postmortem",
+        "incident",
+        "timeline",
+        "recovery"
+      ],
+      "use_when": [
+        "Reconstruct a service disruption and assign prevention work.",
+        "A rollback and a traffic drop coincide with recovery."
+      ],
+      "avoid_when": [
+        "live remediation"
+      ]
+    },
+    {
+      "id": "lybrary/deployment-checklist",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Plan a staged rollout with explicit stop and rollback criteria.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--deployment-checklist-1.0.0.zip",
+      "bytes": 2875,
+      "sha256": "77cf30344d585da405a3ad59b95d027633ca153dd60f09944300a67ab3959003",
+      "keywords": [
+        "deploy",
+        "rollout",
+        "launch",
+        "production",
+        "readiness"
+      ],
+      "use_when": [
+        "Plan a staged rollout with explicit stop and rollback criteria.",
+        "A schema change drops a field the previous build requires."
+      ],
+      "avoid_when": [
+        "release copy"
+      ]
+    },
+    {
+      "id": "lybrary/saas-architecture",
+      "publisher": "lybrary",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Map tenant boundaries and shared services for a SaaS application.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--saas-architecture-1.0.0.zip",
+      "bytes": 2828,
+      "sha256": "a44e0f3ba78937dd0d6ea084acd4c11d5c68d6f270e681ba0afdcb5ddb9fe95d",
+      "keywords": [
+        "saas",
+        "subscription",
+        "multitenant",
+        "tenancy",
+        "architecture"
+      ],
+      "use_when": [
+        "Map tenant boundaries and shared services for a SaaS application.",
+        "Two workspaces use the same document number."
+      ],
+      "avoid_when": [
+        "marketing campaigns"
+      ]
     }
   ]
 }

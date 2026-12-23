@@ -28,6 +28,9 @@ export function inspect(dir){
  assert(spec.schemaVersion===1 && typeof spec.id==='string' && spec.id.split('/').length===2 && slug.test(spec.id.split('/')[0]) && spec.id.split('/')[1]===name,'schema or id')
  assert(typeof spec.version==='string'&&/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(spec.version),'version')
  assert(str(spec.description)&&str(spec.license)&&['skill','knowledge'].includes(spec.type),'metadata')
+ for(const key of ['keywords','use_when','avoid_when','compatible_with']){
+  if(Object.hasOwn(spec,key))assert(Array.isArray(spec[key])&&spec[key].length<=32&&spec[key].every(v=>str(v)&&v.length<=200&&!/[\x00-\x1f]/.test(v)),'Invalid '+key)
+ }
  assert(Array.isArray(spec.files)&&spec.files.includes('LICENSE')&&spec.files.includes(spec.entry),'file list')
  assert.deepEqual([...spec.files,'lybrary.json'].sort(),files.sort(),'undeclared or missing file')
  assert(str(text(path.join(dir,'LICENSE'))),'empty license')

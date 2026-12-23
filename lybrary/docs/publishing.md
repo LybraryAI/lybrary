@@ -1,4 +1,4 @@
-# Publish locally • Core 0.6.0
+# Publish locally
 
 Use Node 22+ from the lybrary folder. No credentials, registry or internet connection are required. The command creates files on your computer. It never uploads them.
 
@@ -27,4 +27,4 @@ The exporter checks package structure, license presence, single-line metadata, o
 ## Try a clean install
 Extract a ZIP and inspect it. In another Core workspace run `node tools/lybrary.mjs install ../release-notes --apply` with the path to the extracted folder. Run `node tools/lybrary.mjs enable release-notes --apply` after review. The three starter packages are already installed. Use update only for a higher version. The handoff workflow needs Core's current memory row.
 
-For a 0.3 project, back up the folder first. Transfer your project state to a fresh Core copy. Keep your project index, packages, versions.json and memory together. Validate before switching.
+See [migration and recovery](migration.md).

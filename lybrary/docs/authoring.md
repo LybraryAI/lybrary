@@ -1,4 +1,4 @@
-# Build a Lybrary package • Core 0.6.0
+# Build a Lybrary package
 
 Read lybrary.md for normal use. No software is required to use the Markdown. The optional local validator requires Node 22 or newer. From the lybrary directory run `node tools/validate.mjs`. A nonzero exit means the first structural problem needs attention.
 
@@ -51,3 +51,12 @@ The ID ends in the folder slug. Use three numeric version components. Type is sk
 This release accepts a Markdown-only subset of agent skills. Use simple single-line name and description fields. The validator checks their shape, not full YAML syntax. Package filenames use ASCII letters, digits, dots, hyphens and underscores, starting with a letter, digit or underscore. Avoid hidden files, symlinks, executable assets and external dependencies. Extra Markdown references need their own approved access if loaded separately. Validation checks structure only. Review content, provenance, rights and privacy before activation or distribution. Never distribute personal memory. Use the optional local manager described in management.md for staged installs and updates.
 
 See [Publishing](publishing.md) to create a draft, preview its contents and export a local ZIP.
+
+## Discovery fields
+
+In lybrary.json, keywords, use_when, avoid_when and compatible_with are optional arrays of up to 32 nonempty single-line strings of at most 200 characters each. Compatibility is descriptive. Older manifests still work. Use matching publisher and client versions for strict archive verification.
+
+    "keywords": ["keyboard", "focus"],
+    "use_when": ["Review dialog navigation"],
+    "avoid_when": ["Brand colors"],
+    "compatible_with": ["web"]

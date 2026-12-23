@@ -1,8 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {createHash} from 'node:crypto'
+import {createHash,randomUUID} from 'node:crypto'
 import assert from 'node:assert/strict'
+import {safe,loadMap} from './brief.mjs'
 import {validate,inspect} from './validate.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -16,7 +17,7 @@ function digest(p){
  const s=fs.lstatSync(p)
  assert(!s.isSymbolicLink(),'Links unsupported')
  if(s.isDirectory())return sha(JSON.stringify(fs.readdirSync(p).sort().map(n=>[n,digest(join(p,n))])))
- assert(s.isFile(),'Expected a regular file')
+ assert(s.isFile()&&s.nlink===1,'Expected a regular file')
  return sha(fs.readFileSync(p))
 }
 function versions(dir){
@@ -42,21 +43,82 @@ function catalog(dir){
  return {...m,name,p,desc,at}
  })
 }
-function commit(stage,before){
- assert.equal(snapshot(root),before,'Library changed during preview')
- const archive=fs.mkdtempSync(join(history,Date.now()+'-'))
- const undo=[]
- function move(a,b){fs.renameSync(a,b);undo.push(()=>fs.renameSync(b,a))}
- try{
- for(const n of state){
- move(join(root,n),join(archive,n))
- move(join(stage,n),join(root,n))
- }
- validate(root,true)
- fs.writeFileSync(join(archive,'receipt.json'),JSON.stringify({before,after:snapshot(root)}))
- }catch(e){for(const f of undo.reverse())f();throw e}
- console.log('Applied. Local backup:',archive)
+const pending=join(root,'.pending')
+function historySafe(){
+ const s=fs.lstatSync(history,{throwIfNoEntry:false})
+ if(s)assert(s.isDirectory()&&!s.isSymbolicLink(),'Invalid history')
 }
+function commit(stage,before){
+ historySafe()
+ const journal=join(stage,'journal')
+ fs.mkdirSync(journal)
+ const expected={}
+ for(const n of state){
+  fs.cpSync(join(root,n),join(journal,n),{recursive:true})
+  expected[n]=digest(join(stage,n))
+ }
+ assert(snapshot(journal)===before,'Library changed during preview')
+ const after=snapshot(stage)
+ fs.writeFileSync(join(journal,'receipt.json'),JSON.stringify({before,after,expected,pid:process.pid}))
+ // The nonempty directory is both the exclusive writer lock and a complete undo record.
+ assert(!fs.lstatSync(pending,{throwIfNoEntry:false}),'Pending transaction. Run recover.')
+ fs.renameSync(journal,pending)
+ try{
+  assert.equal(snapshot(root),before,'Library changed during preview')
+  for(const n of state){
+   fs.renameSync(join(root,n),join(pending,'displaced-'+n))
+   assert.equal(digest(join(pending,'displaced-'+n)),digest(join(pending,n)),'Concurrent edit')
+   fs.renameSync(join(stage,n),join(root,n))
+  }
+  validate(root,true)
+  assert.equal(snapshot(root),after,'Concurrent edit')
+  const archive=join(history,Date.now()+'-'+randomUUID().replaceAll('-',''))
+  fs.renameSync(pending,archive)
+  console.log('Applied. Local backup:',archive)
+ }catch(e){throw Error(e.message+'. Inspect with node lybrary recover')}
+}
+function recover(){
+ assert(!rest.length&&(!arg||arg==='--apply'),'recover [--apply]')
+ historySafe()
+ const stat=fs.lstatSync(pending,{throwIfNoEntry:false})
+ if(!stat)return console.log('No interrupted transaction.')
+ assert(stat.isDirectory()&&!stat.isSymbolicLink(),'Invalid recovery directory')
+ const file=join(pending,'receipt.json')
+ assert(fs.lstatSync(file).isFile(),'Invalid receipt')
+ const {before,pid,expected}=JSON.parse(read(file))
+ assert(Number.isSafeInteger(pid)&&pid>0,'Invalid owner')
+ try{process.kill(pid,0);throw Error('Writer still active')}catch(e){if(e.code!=='ESRCH')throw e}
+ assert.equal(snapshot(pending),before,'Damaged recovery snapshot')
+ catalog(pending)
+ function inspectCurrent(n){
+  const orig=digest(join(pending,n))
+  const old=join(pending,'displaced-'+n)
+  const displaced=fs.lstatSync(old,{throwIfNoEntry:false})
+  if(displaced)assert.equal(digest(old),orig,'Concurrent edit in displaced file')
+  const live=join(root,n)
+  const now=fs.lstatSync(live,{throwIfNoEntry:false})?digest(live):null
+  assert(now===orig||displaced&&(now===null||now===expected[n]),'Concurrent edit. Preserve changes manually.')
+  return now!==orig
+ }
+ const changes=state.filter(inspectCurrent)
+ console.log('Restore previous package state.',changes.join(', '))
+ if(!arg)return console.log('Preview only. Append --apply to restore.')
+ const tmp=fs.mkdtempSync(join(pending,'restore-'))
+ for(const n of changes){
+  const copy=join(tmp,n)
+  fs.cpSync(join(pending,n),copy,{recursive:true})
+  assert.equal(digest(copy),digest(join(pending,n)))
+  if(!inspectCurrent(n))continue
+  if(fs.existsSync(join(root,n)))fs.renameSync(join(root,n),join(tmp,'partial-'+n))
+  fs.renameSync(copy,join(root,n))
+ }
+ assert.equal(snapshot(root),before)
+ validate(root,true)
+ fs.mkdirSync(history,{recursive:true})
+ fs.renameSync(pending,join(history,'recovered-'+randomUUID()))
+ console.log('Recovered. Previous files retained in .history.')
+}
+
 import {publish} from './publish.mjs'
 function run(){
  if(cmd==='publish')return publish(process.argv.slice(3))
@@ -75,6 +137,30 @@ function run(){
  }
  if(cmd==='help')return console.log(usage)
  if(cmd==='validate')return validate()
+ if(cmd==='recover')return recover()
+ if(cmd==='audit'){
+  try{
+   assert.deepEqual(JSON.parse(read(safe(root,'versions.json'))),versions(root))
+  }catch{throw Error('Check versions.json and installed package contents')}
+  try{
+   loadMap(safe(root,'sources.json',true))
+  }catch{throw Error('Check sources.json')}
+  try{
+   const data=JSON.parse(read(safe(root,'catalog/catalog.json')))
+   assert(data.schemaVersion===1&&Array.isArray(data.packages)&&data.packages.length)
+   const seen=new Set()
+   for(const r of data.packages){
+    assert(!seen.has(r.id)&&/^[a-z0-9-]+\/[a-z0-9-]+$/.test(r.id)&&/^\d+\.\d+\.\d+$/.test(r.version))
+    seen.add(r.id)
+    assert.equal(r.filename,r.id.replace('/','--')+'-'+r.version+'.zip')
+    const file=safe(root,'catalog/'+r.filename)
+    assert.equal(fs.statSync(file).size,r.bytes)
+    assert.equal(sha(fs.readFileSync(file)),r.sha256)
+   }
+  }catch{throw Error('Check catalog/catalog.json and bundled archives')}
+  return
+ }
+ assert(!fs.lstatSync(pending,{throwIfNoEntry:false}),'Pending transaction. Run recover.')
  const items=catalog(root)
  if(['list','search'].includes(cmd)){
  for(const i of items)if(cmd==='list'||(i.id+' '+i.desc).toLowerCase().includes((arg||'').toLowerCase()))
@@ -86,7 +172,7 @@ function run(){
  const flags=noArg?process.argv.slice(3):rest
  assert((noArg||arg)&&(!flags.length||flags.length===1&&flags[0]==='--apply'),usage)
  const apply=flags.length===1
- if(fs.existsSync(history))assert(!fs.lstatSync(history).isSymbolicLink(),'Invalid history')
+ historySafe()
  const before=snapshot(root)
  const lock=JSON.parse(read(join(root,'versions.json')))
  const live=versions(root)
