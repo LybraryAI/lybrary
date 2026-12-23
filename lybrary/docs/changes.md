@@ -1,5 +1,17 @@
 # Release notes
 
+## Core 1.1.1
+
+The [agent install guide](install.md) is discoverable from the homepage, release metadata and llms.txt. A single request installs Core with project instructions preserved by default. This is included in 1.1.1.
+
+The setup wizard now runs the same offline diagnostics as `doctor`, verifies managed instructions and checks a newly written handoff. It suggests commands based on whether memory is empty, saved or disabled. Use `--project "PATH"` to make the destination explicit. The homepage offers a single command using a private npm archive served by the preview, plus the standalone offline launcher. [Save and recover a first decision](quickstart.md#save-your-first-decision).
+
+## Core 1.1.0
+
+Run one offline launcher to inspect your project folder, choose an agent and review setup. Save your first decision and next step, then try resuming in a fresh session. The disposable demo uses two CLI processes. Existing installations, package versions and the 1.0 commands remain supported. See [your first project](quickstart.md).
+
+## Previous releases
+
 | Milestone | Changes |
 | --- | --- |
 | 0.9.12 | Adaptive investigation, literal text search, ranked test plans and trusted trial edits. |

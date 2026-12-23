@@ -2,9 +2,9 @@
 
 For documentation and source passages see [hybrid lookup](hybrid.md).
 
-[Focused lookup](focus.md) is optional in 1.0.0. For related notes, try `node ./lybrary lookup "project name" --focus` from the project root. Review excluded paths before deciding.
+[Focused lookup](focus.md) is optional in 1.1.1. For related notes, try `node ./lybrary lookup "project name" --focus` from the project root. Review excluded paths before deciding.
 
-Core 1.0.0 works locally with Node 22+. Put the lybrary folder and a docs folder beside each other. Use the following from the project root.
+Core 1.1.1 works locally with Node 22+. Put the lybrary folder and a docs folder beside each other. Use the following from the project root.
 
     node ./lybrary scan --dry-run
     node ./lybrary scan

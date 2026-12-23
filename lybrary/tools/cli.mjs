@@ -21,7 +21,7 @@ import {literal as searchText} from './text.mjs'
 import {checkEdits} from './check-edits.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
-const usage='Lybrary Core 1.0.0 | bundled catalog by default | --online to fetch the public catalog\n  recover [--apply] | manage install|upgrade|uninstall PROJECT [--apply]\n  doctor | config | ask TERMS [--explain] | core-check [LOCAL_MANIFEST] | package-check\n  text LITERAL [FILE] | test-plan PATH ... | test-edits --trusted -- ABSOLUTE_EXE [ARGS...]\n  prepare-edits | check-edits (Python replacements on JSON stdin)\n  investigate TERMS | investigate FILE:LINE [--detail auto|locations|excerpts] [--budget BYTES] [--session NAME]\n  batch | serve (JSON stdin, optional --session NAME --budget BYTES) | related SYMBOL\n  refs SYMBOL | function PATH NAME[@LINE] | read PATH START[-END] [--session NAME] [--hash DIGEST]\n  locate WORDS | preindex | expand PATH START-END [--hash DIGEST] [--session NAME]\n  scan [--dry-run] | lookup WORDS [--focus | --auto [--refresh] | --hybrid [--evidence]] [--budget N] [--exact]\n  check-evidence (JSON stdin)\n  passage PATH START-END [--hash DIGEST] | tokens (stdin)\n  brief [TASK] | resume | budget [TASK] [--budget N] | stats\n  map [KEY:ROLE:docs/file.md ...] | resolve [KEY] | verify [KEY]\n  Add --track to brief or resume to log local totals.\n  setup [--target codex|claude|gemini] [--remove] [--apply] | setup --manual\n  init [--target agents|claude|cursor|copilot|generic] [--remove]\n  find TASK | inspect NAME | context TASK [--budget N]\n  search [WORDS] | list | info NAME | check | update\n  install NAME | enable NAME | disable NAME | update NAME | rollback\n  validate | index\nUse --dry-run for previews, --json for agents, --dir FOLDER for a different catalog.'
+const usage='Lybrary Core 1.1.1 | bundled catalog by default | --online to fetch the public catalog\n  start [PROJECT | --project PATH] [--target codex|claude|gemini|manual] [--upgrade] [--dry-run|--apply]\n  checkpoint --decision "..." --next "..." [--apply]\n  recover [--apply] | manage install|upgrade|uninstall PROJECT [--apply]\n  doctor | config | ask TERMS [--explain] | core-check [LOCAL_MANIFEST] | package-check\n  text LITERAL [FILE] | test-plan PATH ... | test-edits --trusted -- ABSOLUTE_EXE [ARGS...]\n  prepare-edits | check-edits (Python replacements on JSON stdin)\n  investigate TERMS | investigate FILE:LINE [--detail auto|locations|excerpts] [--budget BYTES] [--session NAME]\n  batch | serve (JSON stdin, optional --session NAME --budget BYTES) | related SYMBOL\n  refs SYMBOL | function PATH NAME[@LINE] | read PATH START[-END] [--session NAME] [--hash DIGEST]\n  locate WORDS | preindex | expand PATH START-END [--hash DIGEST] [--session NAME]\n  scan [--dry-run] | lookup WORDS [--focus | --auto [--refresh] | --hybrid [--evidence]] [--budget N] [--exact]\n  check-evidence (JSON stdin)\n  passage PATH START-END [--hash DIGEST] | tokens (stdin)\n  brief [TASK] | resume | budget [TASK] [--budget N] | stats\n  map [KEY:ROLE:docs/file.md ...] | resolve [KEY] | verify [KEY]\n  Add --track to brief or resume to log local totals.\n  setup [--target codex|claude|gemini] [--remove] [--apply] | setup --manual\n  init [--target agents|claude|cursor|copilot|generic] [--remove]\n  find TASK | inspect NAME | context TASK [--budget N]\n  search [WORDS] | list | info NAME | check | update\n  install NAME | enable NAME | disable NAME | update NAME | rollback\n  validate | index\nUse --dry-run for previews, --json for agents, --dir FOLDER for a different catalog.'
 const argv=process.argv.slice(2)
 if(argv[0]==='ask')argv[0]='investigate'
 if(argv[0]==='package-check')argv[0]='check'
@@ -45,8 +45,27 @@ async function main(){
  const dir=!online&&!folder?path.join(root,'catalog'):folder?path.resolve(folder):null
  const [cmd='help',...args]=argv
  if(['help','--help','-h'].includes(cmd))return output({help:usage},usage)
- if(['--version','version','-v'].includes(cmd))return output({version:'1.0.0'},'1.0.0')
+ if(['--version','version','-v'].includes(cmd))return output({version:'1.1.1'},'1.1.1')
  const projectBase=path.dirname(path.resolve(root))
+ if(cmd==='start'||cmd==='checkpoint'){
+  const apply=take('--apply'),decision=take('--decision',1),next=take('--next',1)
+  assert(!online&&!offline&&!folder&&!(apply&&dry),'Choose preview or --apply. Onboarding uses the bundled catalog.')
+  const {start,checkpoint}=await import('./onboard.mjs')
+  if(cmd==='checkpoint'){
+   assert(argv.length===1&&decision&&next,'Use checkpoint --decision "..." --next "..." [--apply].')
+   assert(!fs.lstatSync(path.join(root,'.pending'),{throwIfNoEntry:false}),'Pending transaction. Run recover.')
+   const report=checkpoint(root,decision,next,apply)
+   return output(report,apply?'First checkpoint saved.\nRecover it from the project folder:\nnode ./lybrary resume':report.body+'\nPreview only. Repeat with --apply to save.')
+  }
+  const target=take('--target',1),upgrade=take('--upgrade')
+  const specified=take('--project',1)
+  assert(!specified||argv.length===1,'Use either a project path or --project, not both. Quote paths with spaces.')
+  assert(argv.length<=2&&!argv[1]?.startsWith('-'),'Use start [PROJECT | --project PATH] [--target codex|claude|gemini|manual] [--dry-run|--apply] [--upgrade].')
+  const project=specified||argv[1]||process.cwd()
+  const interactive=!json&&!dry&&!apply&&process.stdin.isTTY&&process.stdout.isTTY
+  const report=await start(root,{project,target,upgrade,decision,next,apply,interactive})
+  return output(report,report.message)
+ }
  if(cmd==='recover'){
   const apply=take('--apply')
   assert(argv.length===1&&!online&&!offline&&!folder&&!(dry&&apply),usage)
@@ -71,11 +90,10 @@ async function main(){
    const data=compareCore(version,args[0])
    return output(data,'Core '+version+' | '+(data.source==='none'?'No comparison. Supply a local Core package.json.':data.available+(data.update?' newer':' not newer')))
   }
-  const packages=validate(root,true).size
-  execFileSync(process.execPath,[path.join(root,'tools','lybrary.mjs'),'audit'],{encoding:'utf8',stdio:'pipe'})
-  const ok=Number(process.versions.node.split('.')[0])>=22
+  const {diagnose}=await import('./diagnostics.mjs')
+  const data=diagnose(root)
+  const {ok,packages}=data
   if(!ok)process.exitCode=1
-  const data={ok,version,node:process.version,packages,offline:true,index:fs.existsSync(path.join(root,'.lookup-v1')),config}
   return output(data,'Core '+version+' | Node '+data.node+' | '+packages+' packages | offline | '+(ok?'ready':'Node 22+ required')+'\nTry node lybrary ask "symbol" --explain')
  }
  if(['test-plan','test-edits','text'].includes(cmd)){

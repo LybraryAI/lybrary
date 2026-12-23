@@ -2,9 +2,7 @@
 
 Try `node ./lybrary lookup --auto "symbol"` in a trusted project. [Automatic lookup](auto.md) writes a local index and can include tests.
 
-Use [evidence review](evidence.md) to find tests and check observations in 1.0.0.
-
-Use [evidence review](evidence.md) to find tests and check observations in 1.0.0.
+Use [evidence review](evidence.md) to find tests and check observations in 1.1.1.
 
 From a trusted project root with Core installed in lybrary/, try
 

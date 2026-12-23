@@ -1,1 +1,1 @@
-{"name":"lybrary-core","version":"1.0.0","private":true,"main":"tools/cli.mjs","engines":{"node":">=22"}}
+{"name":"lybrary-core","version":"1.1.1","private":true,"main":"tools/cli.mjs","engines":{"node":">=22"}}

@@ -28,6 +28,6 @@ try{
  const manifest=JSON.parse(read('lybrary/inventory.json'))
  eq(Object.keys(manifest).filter(f=>f.startsWith('memory/')),['memory/handoff.md'])
  eq(Object.keys(manifest).some(f=>/^(\.|sources.json|retrieval.jsonl|project-index.json)/.test(f)),false)
- eq(data('doctor').version,'1.0.0')
+ eq(data('doctor').version,'1.1.1')
  console.log(n+' stock checks passed')
 }finally{fs.rmSync(dir,{recursive:true,force:true,maxRetries:3})}

@@ -4,6 +4,7 @@ From the project root prefix commands with `node ./lybrary`. See `help` for synt
 
 | Task | Commands | Notes |
 | --- | --- | --- |
+| Get started | `start`, `checkpoint` | [First-run commands](#first-run-commands) and initial handoff. |
 | Diagnose | `doctor`, `config`, `validate`, `--version` | Inspect installation, effective settings and package structure. |
 | Configure a client | `setup`, `setup --manual`, `setup --remove` | Preview first. Add `--target codex`, `claude` or `gemini` and `--apply`. Legacy `init` writes by default. |
 | Resume | `resume`, `brief TASK`, `budget TASK`, `stats` | [Checkpoint and guidance](brief.md). Only explicit `--track` appends retrieval totals. |
@@ -35,3 +36,24 @@ Create `.lybrary.json` beside the lybrary folder. Defaults follow.
 ## Package compatibility
 
 The bundled catalog contains 25 entries and three installed starters. The [schema v1 profile](authoring.md) supports Markdown skills and knowledge packages with declared files and licenses. Plain local SKILL.md folders have no automatic version upgrade. Compare only numeric package versions of the same identity. Use [local export](publishing.md) to build a catalog from reviewed package folders. Keep archives and their catalog together. Never export an installed project as a clean distribution.
+
+## First-run commands
+
+The downloadable launcher accepts `[init] [PROJECT | --project PATH] [--target codex|claude|gemini|manual] [--upgrade] [--dry-run|--apply] [--json]`. Without PROJECT the current working directory is the destination. In a terminal the default is interactive. Outside a terminal or with `--json`, preview is the default and the target defaults to manual. Only explicit confirmation or `--apply` writes changes. Use `demo` for a temporary sample and `--help` for syntax.
+
+Supply a positional folder or `--project "PATH"`, never both. Relative paths start at the terminal working directory. Quote paths containing spaces. Setup refuses home and drive roots and a nested installation inside Core.
+
+A successful apply includes `verification.ok`, version, Node version, package count and offline status in JSON. Setup checks package integrity, the bundled catalog, source metadata and configured routes using the same diagnostics as `doctor`. It reads back managed instructions and a newly saved checkpoint. A failed step returns a nonzero exit status. If Core is already present, preserve the folder, run `node ./lybrary doctor` and review the error before retrying.
+
+From a clean extracted release, use `node ./lybrary start "PROJECT"` with the same options. After installation, running `node ./lybrary start` from the project root uses the existing installation. A matching version is reused. A different version requires an explicit upgrade from a clean newer release. Existing `init` in the Core CLI remains the legacy instruction writer. The launcher’s optional `init` alias starts the wizard.
+
+The installer looks only for known project markers and instruction filenames to suggest a client. It reads the project settings and checks applicable instructions, Core files and handoff state before applying changes. It does not scan your code, map sources, enable extra packages or contact a service. Review the path and proposed edits. If an agent file changes during setup, inspect the installed state and retry setup separately. It is possible for Core to be installed before the agent step fails.
+
+### First checkpoint
+
+```sh
+node ./lybrary checkpoint --decision "Use Markdown for offline access" --next "Draft the guide"
+```
+
+Add `--apply` to save after reviewing the preview. You can also include these two flags with `start` or the launcher. Use both values, each a single line up to 500 characters. This initial save refuses to replace an existing checkpoint. Run `resume` to review it instead. Memory must be enabled, and the checkpoint must fit the configured context budget. Keep sensitive text out of command history and JSON output. Terminal prompts avoid putting your answers in command arguments.
+

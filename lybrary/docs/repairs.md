@@ -1,6 +1,6 @@
 # Checking a Python repair
 
-[Use adaptive retrieval and prepare checked edits](adaptive.md) in Core 1.0.0.
+[Use adaptive retrieval and prepare checked edits](adaptive.md) in Core 1.1.1.
 
 Run `node ./lybrary investigate "symbol or terms"` in a trusted project. The result can include relevant Python or JavaScript / TypeScript import lines (including aliases) and up to eight more source paths. These hints are heuristic. Inspect the actual module before adding a new top-level import. A matching path may be unrelated. Hints do not suppress future line reads.
 

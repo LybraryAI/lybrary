@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 
-for (const name of ['check', 'packages', 'manager', 'publishing', 'hub', 'short','discovery','brief','indexing','focus','passages','evidence','auto','locations','navigation','requests','client','investigate']) {
+for (const name of ['onboarding','check', 'packages', 'manager', 'publishing', 'hub', 'short','discovery','brief','indexing','focus','passages','evidence','auto','locations','navigation','requests','client','investigate']) {
   const suite = fileURLToPath(new URL('./' + name + '.mjs', import.meta.url))
   execFileSync(process.execPath, [suite], { stdio: 'inherit' })
 }

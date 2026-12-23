@@ -9,6 +9,12 @@ node ./lybrary manage upgrade "PROJECT" --apply
 
 The preview reports the current version and the planned version. To compare without staging an upgrade, run `node ./lybrary core-check "EXTRACTED/lybrary/package.json"` from the existing project, replacing EXTRACTED with the path to the fresh release. After applying, switch to the project and run `node ./lybrary doctor`, `node ./lybrary list` and `node ./lybrary resume`. Check your approved sources and client instructions.
 
+## Upgrade with the launcher
+
+To move from 1.0.0 or 1.1.0 to 1.1.1, keep a separate backup and stop other writers. From your project folder, run the new launcher with `--upgrade --dry-run`. For example, in PowerShell run `node "$HOME\Downloads\lybrary-start.cjs" --upgrade --dry-run`. Check the current and planned versions. Replace `--dry-run` with `--apply` to keep instructions untouched or add an explicit `--target` to configure a client as well. Rerunning the same version reuses the installation. Downgrades are refused. After applying, check the automatic doctor result and run `node ./lybrary resume` in your project.
+
+If the installer finds an unrelated lybrary directory, stop and check the project path. If it flags a pending transaction, use `node ./lybrary recover` from a trusted installation and review the plan first. After a partial setup, run `node ./lybrary doctor`, then preview `setup` again. A saved checkpoint is preserved. Backups can contain confidential project data.
+
 ## What is preserved
 
 Upgrade accepts an older compatible Core with a valid index and handoff. It copies the existing installation, refreshes distributed runtime files, documentation and catalog, and keeps memory, index, installed packages, versions, sources and local additions. Changes to distributed tools or documentation remain in the backup. Settings and client instructions live outside this folder. Invalid, linked or unsupported installations need manual review. For older layouts migrate in a separate copy and verify before switching.

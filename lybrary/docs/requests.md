@@ -2,7 +2,7 @@
 
 [Find relevant tests and try edits in a temporary copy](testing.md).
 
-[Use adaptive retrieval and prepare checked edits](adaptive.md) in Core 1.0.0.
+[Use adaptive retrieval and prepare checked edits](adaptive.md) in Core 1.1.1.
 
 [Review imports and check Python edits](repairs.md) before applying a repair.
 

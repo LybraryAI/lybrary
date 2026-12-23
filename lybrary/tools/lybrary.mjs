@@ -1,9 +1,9 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
-import {createHash,randomUUID} from 'node:crypto'
+import {randomUUID} from 'node:crypto'
 import assert from 'node:assert/strict'
-import {safe,loadMap} from './brief.mjs'
+import {sha,digest,versions,audit} from './diagnostics.mjs'
 import {validate,inspect} from './validate.mjs'
 
 const root=fileURLToPath(new URL('../',import.meta.url))
@@ -12,22 +12,6 @@ const join=path.join, read=p=>fs.readFileSync(p,'utf8')
 const state=['packages','index.md','versions.json']
 const history=join(root,'.history')
 const usage='hub search [TEXT] | hub check | hub install or update OWNER/NAME [--apply] [--dir FOLDER] | create DIR | publish DIR ... [--out NEW_FOLDER] | list | search TERM | validate | install DIR | update DIR | enable NAME | disable NAME | index | rollback   (append --apply to commit)'
-const sha=data=>createHash('sha256').update(data).digest('hex')
-function digest(p){
- const s=fs.lstatSync(p)
- assert(!s.isSymbolicLink(),'Links unsupported')
- if(s.isDirectory())return sha(JSON.stringify(fs.readdirSync(p).sort().map(n=>[n,digest(join(p,n))])))
- assert(s.isFile()&&s.nlink===1,'Expected a regular file')
- return sha(fs.readFileSync(p))
-}
-function versions(dir){
- return Object.fromEntries(fs.readdirSync(join(dir,'packages')).sort().map(n=>{
- const p=join(dir,'packages',n)
- const {id,version}=inspect(p)
- return [n,{id,version,sha256:digest(p)}]
- }))
-}
-
 function snapshot(d){return sha(JSON.stringify(state.map(n=>digest(join(d,n)))))}
 const newer=(a,b)=>a.split('.').map((v,i)=>BigInt(v)-BigInt(b.split('.')[i])).find(x=>x!==0n)>0n
 function catalog(dir){
@@ -138,28 +122,7 @@ function run(){
  if(cmd==='help')return console.log(usage)
  if(cmd==='validate')return validate()
  if(cmd==='recover')return recover()
- if(cmd==='audit'){
-  try{
-   assert.deepEqual(JSON.parse(read(safe(root,'versions.json'))),versions(root))
-  }catch{throw Error('Check versions.json and installed package contents')}
-  try{
-   loadMap(safe(root,'sources.json',true))
-  }catch{throw Error('Check sources.json')}
-  try{
-   const data=JSON.parse(read(safe(root,'catalog/catalog.json')))
-   assert(data.schemaVersion===1&&Array.isArray(data.packages)&&data.packages.length)
-   const seen=new Set()
-   for(const r of data.packages){
-    assert(!seen.has(r.id)&&/^[a-z0-9-]+\/[a-z0-9-]+$/.test(r.id)&&/^\d+\.\d+\.\d+$/.test(r.version))
-    seen.add(r.id)
-    assert.equal(r.filename,r.id.replace('/','--')+'-'+r.version+'.zip')
-    const file=safe(root,'catalog/'+r.filename)
-    assert.equal(fs.statSync(file).size,r.bytes)
-    assert.equal(sha(fs.readFileSync(file)),r.sha256)
-   }
-  }catch{throw Error('Check catalog/catalog.json and bundled archives')}
-  return
- }
+ if(cmd==='audit')return audit(root)
  assert(!fs.lstatSync(pending,{throwIfNoEntry:false}),'Pending transaction. Run recover.')
  const items=catalog(root)
  if(['list','search'].includes(cmd)){

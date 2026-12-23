@@ -16,7 +16,7 @@ try{
 
  const version=data('--version').version
  eq(version,JSON.parse(read('lybrary/package.json')).version)
- for(const [candidate,update] of [['0.9.18',false],['1.0.0-rc.2',false],['1.0.0',false],['1.0.1',true]]){
+ for(const [candidate,update] of [['0.9.18',false],['1.0.0-rc.2',false],['1.0.0',false],['1.0.1',false],['1.1.0',false],['1.1.1',false],['1.1.2',true]]){
   write('release.json',JSON.stringify({name:'lybrary-core',version:candidate}))
   eq(data('core-check','release.json').update,update)
  }

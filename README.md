@@ -1,35 +1,59 @@
-# Lybrary Core 1.0.0
+# Lybrary Core 1.1.1
 
-**Project memory for AI agents.** Keep decisions, handoffs, and reusable skills in local Markdown files. Pick up where you left off, even when you switch agents.
+**Project memory for AI agents.** Requires Node.js 22 or newer. No account, registry or API key is required.
 
-[Download Core 1.0.0](https://lybrary.ai/Lybrary-Core-1.0.0.zip) · [Quick start](lybrary/docs/quickstart.md) · [Upgrade from an earlier version](lybrary/docs/migration.md) · [Release notes](lybrary/docs/changes.md) · [MIT license](LICENSE)
+## Install with an agent
 
-## Install in a project
+> Install Lybrary from lybrary.ai
 
-Use **Node.js 22 or newer**. No API key, account, or npm install is required. Extract the download or clone this repository **outside** your project. From the extracted directory or repository root, replace `PROJECT` with the path of an existing project.
+Paste this into a project chat with web and terminal access. Your agent can read [install.md](https://lybrary.ai/install.md) to get started.
 
-```sh
-node ./lybrary manage install "PROJECT"
+The [installation guide](lybrary/docs/install.md) describes the download, checksum, preview and verification steps. The default installation leaves agent instructions and existing memory untouched. Request a specific agent integration separately if needed.
+
+## From download to first handoff
+
+On [lybrary.ai](https://lybrary.ai/) choose **Get started** for a one-command npx setup. To work offline, [download the standalone launcher](https://lybrary.ai/lybrary-start.cjs) and check it against the [release metadata](https://lybrary.ai/release.json).
+
+Run the downloaded **lybrary-start.cjs** from your project folder. Choose one command based on your download location.
+
+**Windows PowerShell**
+
+```powershell
+node "$HOME\Downloads\lybrary-start.cjs"
 ```
 
-Review the plan. For a new installation, run the following command.
+**macOS or Linux**
 
 ```sh
-node ./lybrary manage install "PROJECT" --apply
+node "$HOME/Downloads/lybrary-start.cjs"
 ```
 
-Already using Lybrary? Back up your project and [preview an upgrade](lybrary/docs/migration.md) with `node ./lybrary manage upgrade "PROJECT"` instead. Keep the extracted release clean for future maintenance.
+Append `demo` to try a disposable project. In the guided flow, check the destination, choose an agent, then confirm. Save your first decision and next step if you want to test continuity. In a fresh chat ask your agent to read `lybrary/lybrary.md` and resume. Review the result with `node ./lybrary resume`.
 
-Switch to the **project directory**. Check the installation and preview the instructions for your agent.
+Already have Core? [Preview the upgrade](lybrary/docs/migration.md) with `--upgrade --dry-run`. Non-interactive runs preview by default. The [first project guide](lybrary/docs/quickstart.md) includes an agent prompt, manual setup and troubleshooting.
+
+## Using this ZIP or source tree
+
+Extract it outside your project. From this directory, substitute your actual project path.
 
 ```sh
-node ./lybrary doctor
-node ./lybrary setup --target codex
+node ./lybrary start "PROJECT"
 ```
 
-Choose `codex`, `claude`, or `gemini`. Review the proposed change before adding `--apply`. For other agents, see [manual setup and removal](lybrary/docs/integrations.md).
+Use a clean distribution for installation. For a direct two-step preview, use `node ./lybrary manage install "PROJECT"` and add `--apply` only after review. Always keep project memory and upgrade backups private.
 
-## Try a handoff
+## Save and recover your first decision
+
+Setup runs offline diagnostics automatically. From the project root, replace both examples and run the first command only if your handoff is empty. Omit `--apply` to preview. If you saved during setup, run only the second command.
+
+```sh
+node ./lybrary checkpoint --decision "Keep the guide offline." --next "Draft two titles." --apply
+node ./lybrary resume
+```
+
+Use `--project "PATH"` with the launcher for an explicit destination. If using PowerShell to download, pass an absolute path to `-OutFile` and reuse that path when running Node. Keep the launcher outside your project.
+
+## Try a handoff with an agent
 
 Ask an agent that can edit files in the project to save a checkpoint.
 
@@ -41,7 +65,7 @@ Open `lybrary/memory/handoff.md` and review the result. In a fresh session, ask 
 
 Use `node ./lybrary resume` to see what Core returns. Saving is explicit. Check that a prior decision still applies before relying on it.
 
-## What changed in 1.0
+## Everyday commands
 
 | Task | Try it from your project |
 | --- | --- |
@@ -59,4 +83,10 @@ Core includes 25 catalog entries. Handoff, Decision Review, and Evidence Labels 
 
 In [the 1.0 evaluation](https://lybrary.ai/benchmarks/), all three methods passed 12 of 12 handoffs. Core returned 6,028 reader tokens versus 27,452 for directed ripgrep. Native exploration was fastest on handoffs and led on multi-file repairs. Reader tokens measure returned context, not total model usage.
 
-From a clean source checkout, run `node tests/run.mjs`. Some development checks use Python tooling. The [agent entry point](lybrary/lybrary.md), [package authoring guide](lybrary/docs/authoring.md), and [catalog format](lybrary/docs/http.md) are included in the repository.
+From a clean source checkout, run `node tests/run.mjs`. Run `node scripts/pack.mjs` to reproduce the installer under dist/. The optional npm tarball can be built with `npm pack ./dist --ignore-scripts --offline`. The package is served from lybrary.ai and is not published to the npm registry. To use an already downloaded archive from your project with npm installed, replace the path in this example. PowerShell users can use `npx.cmd`.
+
+```sh
+npx --offline --yes --ignore-scripts --package="/absolute/path/lybrary-start-1.1.1.tgz" -- lybrary-start
+```
+
+The tagged 1.0 benchmarks cover the earlier release. Some development checks use Python tooling. The [agent entry point](lybrary/lybrary.md), [package authoring guide](lybrary/docs/authoring.md), and [catalog format](lybrary/docs/http.md) are included in the repository.
