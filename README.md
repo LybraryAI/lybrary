@@ -1,14 +1,29 @@
 # Lybrary Core 1.1.1
 
-**Change agents. Keep your project.** Save decisions and handoffs in local Markdown, share specialized guidance and trace code when needed. Requires Node.js 22 or newer. No account, registry or API key is required.
+**Change agents. Keep your project.** Lybrary Core is an open-source tool for local Markdown project memory and reusable coding agent skills. Save decisions and handoffs in your repo, resume work in Codex, Claude Code or Gemini CLI, and trace code when needed. Requires Node.js 22 or newer. No account, registry or API key is required.
 
 ## Install with an agent
+
+[lybrary.ai](https://lybrary.ai/) and [LybraryAI/lybrary](https://github.com/LybraryAI/lybrary) are the official sources. The similarly named Python package on PyPI is unrelated. Use the verified Node.js launcher described in the installation guide.
 
 > Install Lybrary from lybrary.ai
 
 Paste this into a project chat with web and terminal access. Your agent can read [install.md](https://lybrary.ai/install.md) to get started.
 
 The [installation guide](lybrary/docs/install.md) describes the download, checksum, preview and verification steps. The default installation leaves agent instructions and existing memory untouched. Request a specific agent integration separately if needed.
+
+## Practical guides
+
+Read the Markdown here or open the web version for copyable examples.
+
+| Guide | What you can try |
+| --- | --- |
+| [Share project memory between Codex and Claude Code](guides/share-memory-between-codex-and-claude.md) | Save a decision in Codex. Ask Claude Code to recover it from local Markdown and spot a conflicting proposal. [Web guide](https://lybrary.ai/share-memory-between-codex-and-claude/) |
+| [Hand off work to a fresh AI agent](guides/ai-agent-handoff.md) | Save progress, flag an untested assumption and check what changed before resuming in Codex, Claude Code or Gemini CLI. [Web guide](https://lybrary.ai/ai-agent-handoff/) |
+| [Use Markdown memory for AI coding agents](guides/markdown-memory-for-ai-agents.md) | Build a project memory from Markdown, separate approved decisions from drafts and catch a changed source before an agent uses it. [Web guide](https://lybrary.ai/markdown-memory-for-ai-agents/) |
+| [Prevent AI website slop with Anti-Slop](guides/prevent-ai-website-slop.md) | Use Lybrary’s Anti-Slop skill to turn a generic landing page brief into a design built around the real product. [Web guide](https://lybrary.ai/prevent-ai-website-slop/) |
+| [Keep AI agent memory local to your project](guides/local-ai-agent-memory.md) | Save and recover an AI coding agent’s next step in your repo without a cloud account or vector database. Check what Git tracks. [Web guide](https://lybrary.ai/local-ai-agent-memory/) |
+| [Find reusable Markdown skills for AI agents](guides/reusable-agent-skills.md) | Search 52 Markdown packages for coding agents, inspect a release notes skill and choose when to enable it in your project. [Web guide](https://lybrary.ai/reusable-agent-skills/) |
 
 ## From download to first handoff
 
@@ -91,7 +106,7 @@ If your existing Core 1.1.1 installation lists 25 packages, keep your project as
 
 All methods passed 12/12 handoffs. Core returned 6,201 reader tokens in 40 calls versus 23,242 in 113 calls for directed ripgrep. Native exploration was fastest and passed 25/34 repairs, compared with 24/34 for each alternative. These reader counts cover handoffs only and exclude total model usage. Separate Codex sessions completed a handoff. Cross-client transfer remains unverified.
 
-Use \`node ./lybrary context "release claims" --json\` for the full package ID. Plain text omitted the publisher on four strict tasks (0/4). The separate JSON follow-up passed 4/4.
+Use `node ./lybrary context "release claims" --json` for the full package ID. Plain text omitted the publisher on four strict tasks (0/4). The separate JSON follow-up passed 4/4.
 
 From a clean source checkout, run `node tests/run.mjs`. Run `node scripts/pack.mjs` to reproduce the installer under dist/. The optional npm tarball can be built with `npm pack ./dist --ignore-scripts --offline`. The package is served from lybrary.ai and is not published to the npm registry. To use an already downloaded archive from your project with npm installed, replace the path in this example. PowerShell users can use `npx.cmd`.
 
