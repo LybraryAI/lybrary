@@ -1,6 +1,6 @@
 # Lybrary Core 1.1.1
 
-**Project memory for AI agents.** Requires Node.js 22 or newer. No account, registry or API key is required.
+**Change agents. Keep your project.** Save decisions and handoffs in local Markdown, share specialized guidance and trace code when needed. Requires Node.js 22 or newer. No account, registry or API key is required.
 
 ## Install with an agent
 
@@ -12,7 +12,7 @@ The [installation guide](lybrary/docs/install.md) describes the download, checks
 
 ## From download to first handoff
 
-On [lybrary.ai](https://lybrary.ai/) choose **Get started** for a one-command npx setup. To work offline, [download the standalone launcher](https://lybrary.ai/lybrary-start.cjs) and check it against the [release metadata](https://lybrary.ai/release.json).
+On [lybrary.ai](https://lybrary.ai/) choose **Install via terminal** for a one-command npx setup. To work offline, [download the standalone launcher](https://lybrary.ai/lybrary-start.cjs) and check it against the [release metadata](https://lybrary.ai/release.json).
 
 Run the downloaded **lybrary-start.cjs** from your project folder. Choose one command based on your download location.
 
@@ -70,8 +70,8 @@ Use `node ./lybrary resume` to see what Core returns. Saving is explicit. Check 
 | Task | Try it from your project |
 | --- | --- |
 | Recover a decision | [Approve a source and detect edits](lybrary/docs/brief.md), then run `node ./lybrary brief "rollout plan"`. |
-| Trace a behavior | Run `node ./lybrary ask "your symbol" --explain`. [Inspect matching code](lybrary/docs/investigate.md) and [plan a test](lybrary/docs/testing.md). |
 | Find a reusable skill | Run `node ./lybrary find changelog`, then `node ./lybrary inspect release-notes`. [Review and enable a package](lybrary/docs/discovery.md). |
+| Trace a behavior | Run `node ./lybrary ask "your symbol" --explain`. [Inspect matching code](lybrary/docs/investigate.md) and [plan a test](lybrary/docs/testing.md). |
 | Check the installation | Use `node ./lybrary doctor` and [review the configuration](lybrary/docs/reference.md). |
 | Check for updates | `package-check` compares installed packages with a catalog. `core-check` compares Core with a supplied local package.json. [See the command reference](lybrary/docs/reference.md). |
 
@@ -81,7 +81,11 @@ Core includes 25 catalog entries. Handoff, Decision Review, and Evidence Labels 
 
 ## Evidence and development
 
-In [the 1.0 evaluation](https://lybrary.ai/benchmarks/), all three methods passed 12 of 12 handoffs. Core returned 6,028 reader tokens versus 27,452 for directed ripgrep. Native exploration was fastest on handoffs and led on multi-file repairs. Reader tokens measure returned context, not total model usage.
+[Core 1.1.1 results](BENCHMARKS.md) · [Interactive comparison](https://lybrary.ai/benchmarks/Benchmark.html?view=handoff) · [1.0.0 archive](https://lybrary.ai/benchmarks/1.0.0/)
+
+All methods passed 12/12 handoffs. Core returned 6,201 reader tokens in 40 calls versus 23,242 in 113 calls for directed ripgrep. Native exploration was fastest and passed 25/34 repairs, compared with 24/34 for each alternative. These reader counts cover handoffs only and exclude total model usage. Separate Codex sessions completed a handoff. Cross-client transfer remains unverified.
+
+Use \`node ./lybrary context "release claims" --json\` for the full package ID. Plain text omitted the publisher on four strict tasks (0/4). The separate JSON follow-up passed 4/4.
 
 From a clean source checkout, run `node tests/run.mjs`. Run `node scripts/pack.mjs` to reproduce the installer under dist/. The optional npm tarball can be built with `npm pack ./dist --ignore-scripts --offline`. The package is served from lybrary.ai and is not published to the npm registry. To use an already downloaded archive from your project with npm installed, replace the path in this example. PowerShell users can use `npx.cmd`.
 
@@ -89,4 +93,4 @@ From a clean source checkout, run `node tests/run.mjs`. Run `node scripts/pack.m
 npx --offline --yes --ignore-scripts --package="/absolute/path/lybrary-start-1.1.1.tgz" -- lybrary-start
 ```
 
-The tagged 1.0 benchmarks cover the earlier release. Some development checks use Python tooling. The [agent entry point](lybrary/lybrary.md), [package authoring guide](lybrary/docs/authoring.md), and [catalog format](lybrary/docs/http.md) are included in the repository.
+Some development checks use Python tooling. The [agent entry point](lybrary/lybrary.md), [package authoring guide](lybrary/docs/authoring.md), and [catalog format](lybrary/docs/http.md) are included in the repository.
