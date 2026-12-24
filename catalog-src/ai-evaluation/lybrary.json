@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/ai-evaluation",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Design reproducible end-to-end agent benchmarks with paired baselines, leakage controls and cost reporting.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agent benchmark",
+    "tool use",
+    "task success",
+    "evaluation leakage",
+    "paired trials",
+    "token usage",
+    "grading rubric",
+    "agent evaluation",
+    "ablation",
+    "baseline"
+  ],
+  "use_when": [
+    "Compare agent workflows on held-out tasks with fresh sessions",
+    "Audit a benchmark for contamination or missing costs"
+  ],
+  "avoid_when": [
+    "Compare wording of two isolated prompts",
+    "Launch live agent trials"
+  ]
+}

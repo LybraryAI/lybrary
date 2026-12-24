@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/retry-safety",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "knowledge",
+  "description": "Decide whether a timed-out write could duplicate an effect and what evidence permits a retry.",
+  "entry": "reference.md",
+  "license": "MIT",
+  "files": [
+    "reference.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "idempotency key",
+    "lost response",
+    "duplicate write",
+    "replay",
+    "timeout",
+    "timed out",
+    "side effects"
+  ],
+  "use_when": [
+    "Determine whether a failed request can be retried safely",
+    "Check duplicate submissions after a network failure"
+  ],
+  "avoid_when": [
+    "Rerun flaky tests",
+    "Tune read performance"
+  ]
+}

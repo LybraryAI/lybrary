@@ -67,7 +67,7 @@ node ./lybrary doctor
 node ./lybrary find changelog
 ```
 
-A fresh install has three active packages and a catalog of 25. Outside an interactive terminal or with `--json`, setup only previews unless you use `--apply`. If memory is disabled, respect the project setting. Review any existing handoff with `resume` before editing it.
+A fresh install has three active packages and a catalog of 52. Outside an interactive terminal or with `--json`, setup only previews unless you use `--apply`. If memory is disabled, respect the project setting. Review any existing handoff with `resume` before editing it.
 
 ## Give your agent instructions
 

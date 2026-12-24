@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/pre-mortem",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Anticipate specific failure chains and define early signals, intervention thresholds and owners.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "pre-mortem",
+    "failure chain",
+    "leading indicator",
+    "trigger",
+    "contingency",
+    "premortem",
+    "future risks"
+  ],
+  "use_when": [
+    "Stress-test a launch before committing",
+    "Identify when a team should intervene"
+  ],
+  "avoid_when": [
+    "Diagnose an incident that already happened",
+    "Trigger an operational response"
+  ]
+}

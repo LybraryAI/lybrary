@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/experiment-readout",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Check A/B test allocation and denominators before interpreting effects, uncertainty and guardrails.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "A/B test",
+    "randomization",
+    "sample ratio mismatch",
+    "guardrails",
+    "conversion lift",
+    "variant",
+    "split test",
+    "treatment",
+    "control group"
+  ],
+  "use_when": [
+    "Review a supplied controlled experiment against its planned decision rule."
+  ],
+  "avoid_when": [
+    "Define a KPI or infer causation from an observational trend."
+  ]
+}

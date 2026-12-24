@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/flaky-test",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Isolate intermittent test failures with matched runs that vary one condition at a time.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "test order",
+    "random seed",
+    "worker isolation",
+    "intermittent failure",
+    "CI rerun",
+    "flakiness",
+    "passes locally"
+  ],
+  "use_when": [
+    "Compare inconsistent test outcomes on the same revision",
+    "Investigate shared fixtures or order dependence"
+  ],
+  "avoid_when": [
+    "Diagnose a deterministic build failure",
+    "Automatically retry a failing suite"
+  ]
+}

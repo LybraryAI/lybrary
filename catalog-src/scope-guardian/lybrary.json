@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/scope-guardian",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Separate requested outcomes from necessary dependencies and optional changes while keeping authorized work moving.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "scope creep",
+    "authorization",
+    "dependencies",
+    "change request",
+    "blocked work",
+    "out of scope",
+    "unrequested edits",
+    "overreach"
+  ],
+  "use_when": [
+    "Review an expanding implementation plan",
+    "Identify work that can proceed while a decision is pending"
+  ],
+  "avoid_when": [
+    "Execute the plan",
+    "Estimate staffing costs"
+  ]
+}

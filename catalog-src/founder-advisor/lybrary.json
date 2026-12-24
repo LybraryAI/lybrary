@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/founder-advisor",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Identify the binding constraint on a founder’s near-term goal and propose one decision-changing test with a falsifier.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "founder",
+    "business bottleneck",
+    "activation",
+    "unit economics",
+    "experiment design",
+    "paying customers",
+    "business growth",
+    "founder constraint"
+  ],
+  "use_when": [
+    "Choose between acquisition and onboarding work",
+    "Prioritize one experiment under a tight budget"
+  ],
+  "avoid_when": [
+    "Generate a generic startup checklist",
+    "Contact prospects or spend money"
+  ]
+}

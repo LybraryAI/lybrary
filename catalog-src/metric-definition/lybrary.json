@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/metric-definition",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Turn a product KPI into a counting rule and check it against a tiny worked dataset.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "KPI",
+    "cohort eligibility",
+    "event deduplication",
+    "activation rate"
+  ],
+  "use_when": [
+    "Specify a product metric before implementation or reconcile competing counts."
+  ],
+  "avoid_when": [
+    "Interpret a randomized experiment or estimate causal impact."
+  ]
+}

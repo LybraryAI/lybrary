@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/failure-memory",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Draft a reusable failure record with a narrow scope, evidence and a precise condition for retry or retirement.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "failed attempt",
+    "negative result",
+    "retry condition",
+    "invalidation",
+    "reproduction",
+    "avoid repeating mistakes",
+    "prior failure"
+  ],
+  "use_when": [
+    "Capture why an attempted fix failed",
+    "Decide whether an earlier failure applies to a new attempt"
+  ],
+  "avoid_when": [
+    "Run a reproduction",
+    "Declare a permanent ban from one failure"
+  ]
+}

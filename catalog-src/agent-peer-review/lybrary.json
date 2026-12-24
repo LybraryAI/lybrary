@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/agent-peer-review",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Independently check an agent deliverable against the user’s acceptance criteria and look for counterexamples.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "peer review",
+    "agent output",
+    "acceptance criteria",
+    "counterexample",
+    "evidence",
+    "second opinion",
+    "check another agent",
+    "independent audit"
+  ],
+  "use_when": [
+    "Check a generated report before accepting it",
+    "Verify an agent’s completion claims against the actual patch"
+  ],
+  "avoid_when": [
+    "Rewrite the deliverable",
+    "Run a test suite"
+  ]
+}

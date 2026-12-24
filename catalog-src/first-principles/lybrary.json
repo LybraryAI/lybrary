@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/first-principles",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Separate hard constraints from conventions and assumptions, then derive a quantitative bound for a decision.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "first principles",
+    "capacity planning",
+    "lower bound",
+    "assumptions",
+    "sensitivity",
+    "derive",
+    "feasibility"
+  ],
+  "use_when": [
+    "Check whether a target is feasible",
+    "Challenge a design convention with arithmetic"
+  ],
+  "avoid_when": [
+    "Provide an empirical benchmark",
+    "Override an approved requirement"
+  ]
+}

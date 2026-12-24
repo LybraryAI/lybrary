@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/design-director",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Choose an art direction for a web interface and translate it into repeatable visual rules.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "art direction",
+    "visual language",
+    "brand identity",
+    "mood",
+    "creative direction",
+    "typography",
+    "style guide"
+  ],
+  "use_when": [
+    "Choose a design direction before implementation",
+    "Compare visual concepts for a new interface"
+  ],
+  "avoid_when": [
+    "Fix an isolated CSS bug",
+    "Review an existing marketing page for clichés"
+  ]
+}

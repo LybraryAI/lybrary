@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/architecture-review",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Review existing module boundaries using dependency direction, change history and ownership of rules.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "module coupling",
+    "dependency direction",
+    "change coupling",
+    "cyclic imports",
+    "shared schema",
+    "cohesion",
+    "dependency inversion",
+    "module boundaries",
+    "circular dependency"
+  ],
+  "use_when": [
+    "Assess whether two modules should merge or expose a narrower contract",
+    "Review a dependency cycle against actual change history"
+  ],
+  "avoid_when": [
+    "Design tenant isolation for a new SaaS application",
+    "Rewrite a codebase automatically"
+  ]
+}

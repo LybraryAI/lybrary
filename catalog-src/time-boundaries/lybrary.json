@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/time-boundaries",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "knowledge",
+  "description": "Classify events at local midnight, daylight saving transitions and reporting cutoffs.",
+  "entry": "reference.md",
+  "license": "MIT",
+  "files": [
+    "reference.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "time zone",
+    "timezone",
+    "DST",
+    "calendar day",
+    "midnight",
+    "elapsed hours",
+    "UTC",
+    "late arrivals"
+  ],
+  "use_when": [
+    "Explain a missing or repeated hour",
+    "Compare daily reports across clocks"
+  ],
+  "avoid_when": [
+    "Define product eligibility",
+    "Optimize query latency"
+  ]
+}

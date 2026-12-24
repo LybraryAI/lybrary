@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/parallel-work",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Plan simultaneous work on one feature with exclusive file ownership, shared contracts and integration checks.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "parallel agents",
+    "ownership",
+    "shared contract",
+    "merge order",
+    "collision"
+  ],
+  "use_when": [
+    "Split a single feature across agents",
+    "Resolve overlapping work before integration"
+  ],
+  "avoid_when": [
+    "Launch agents or merge branches",
+    "Divide a change confined to one shared file"
+  ]
+}

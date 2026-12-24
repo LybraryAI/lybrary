@@ -35,7 +35,7 @@ Create `.lybrary.json` beside the lybrary folder. Defaults follow.
 
 ## Package compatibility
 
-The bundled catalog contains 25 entries and three installed starters. The [schema v1 profile](authoring.md) supports Markdown skills and knowledge packages with declared files and licenses. Plain local SKILL.md folders have no automatic version upgrade. Compare only numeric package versions of the same identity. Use [local export](publishing.md) to build a catalog from reviewed package folders. Keep archives and their catalog together. Never export an installed project as a clean distribution.
+The bundled catalog contains 52 entries and three installed starters. The [schema v1 profile](authoring.md) supports Markdown skills and knowledge packages with declared files and licenses. Plain local SKILL.md folders have no automatic version upgrade. Compare only numeric package versions of the same identity. Use [local export](publishing.md) to build a catalog from reviewed package folders. Keep archives and their catalog together. Never export an installed project as a clean distribution.
 
 ## First-run commands
 

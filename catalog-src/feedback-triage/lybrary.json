@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/feedback-triage",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Group support tickets by blocked task and count independent accounts without exposing personal details.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "support tickets",
+    "customer feedback",
+    "duplicate requests",
+    "account reach"
+  ],
+  "use_when": [
+    "Assess recurring product problems across a support queue."
+  ],
+  "avoid_when": [
+    "Respond to a customer or estimate population prevalence."
+  ]
+}

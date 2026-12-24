@@ -75,7 +75,13 @@ Use `node ./lybrary resume` to see what Core returns. Saving is explicit. Check 
 | Check the installation | Use `node ./lybrary doctor` and [review the configuration](lybrary/docs/reference.md). |
 | Check for updates | `package-check` compares installed packages with a catalog. `core-check` compares Core with a supplied local package.json. [See the command reference](lybrary/docs/reference.md). |
 
-Core includes 25 catalog entries. Handoff, Decision Review, and Evidence Labels are installed and active. Catalog commands use the bundled snapshot by default. Use `--online` to explicitly request the public catalog. Newly installed packages start inactive.
+## Explore the 52 packages
+
+Try [Anti-Slop](https://lybrary.ai/packages/lybrary/anti-slop/) to rework a generic interface, [Checkpoint Audit](https://lybrary.ai/packages/lybrary/checkpoint-audit/) to check a handoff against the working tree, or [Parallel Work](https://lybrary.ai/packages/lybrary/parallel-work/) to split a feature across agents. [Browse all 52 packages](https://lybrary.ai/packages/) or read the [27 additions in this repository](catalog-src/).
+
+This snapshot includes 48 skills and four knowledge references. Handoff, Decision Review, and Evidence Labels are installed and active. Catalog commands use the bundled snapshot by default. Use `--online` to explicitly request the public catalog. Newly installed packages start inactive.
+
+If your existing Core 1.1.1 installation lists 25 packages, keep your project as it is. Pass `--online` to find, inspect and install from the current catalog. For example, preview with `node ./lybrary install anti-slop --online --dry-run`. See [discovery](lybrary/docs/discovery.md) for activation and offline options.
 
 **Keep project memory private.** The starter includes an empty, tracked checkpoint. Review files before sharing a project. Keep personal handoffs, backups, and generated indexes out of public repositories. Read the [security guide](lybrary/docs/security.md) before trusting third-party instructions or running trial tests.
 

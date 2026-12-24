@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/schema-migration",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Plan a staged data migration while old and new application versions share writes.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "backfill",
+    "schema change",
+    "mixed versions",
+    "write drift",
+    "cutover",
+    "database column",
+    "dual writes"
+  ],
+  "use_when": [
+    "Move live data between representations during a rolling deployment",
+    "Review backfill races and rollback safety"
+  ],
+  "avoid_when": [
+    "Tune a slow query",
+    "Execute database changes"
+  ]
+}

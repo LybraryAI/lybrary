@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/anti-slop",
+  "publisher": "LybraryAI",
+  "version": "1.1.0",
+  "type": "skill",
+  "description": "Replace generic website layouts and copy with distinctive art direction and working product evidence.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "generic website",
+    "AI slop",
+    "cookie cutter",
+    "template",
+    "bland",
+    "generic landing page",
+    "stock copy",
+    "decorative UI",
+    "repetitive cards",
+    "polish",
+    "redesign",
+    "distinctive web design",
+    "generic layouts",
+    "art direction for redesign"
+  ],
+  "use_when": [
+    "Make this page feel less AI generated",
+    "Replace empty marketing language with a product demonstration",
+    "Remove interchangeable visual clich\u00e9s"
+  ],
+  "avoid_when": [
+    "Diagnose layout overflow",
+    "Choose a color palette from scratch"
+  ]
+}

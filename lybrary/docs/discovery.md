@@ -35,8 +35,20 @@ Only active matching package entries are returned. The default budget is 1,500 e
 
 ## Catalog sources
 
-The 25 packages include three active starters and 22 optional packages. Use --offline for an explicit snapshot, --dir PATH for a local export, or --online to request the public catalog. The online catalog can change independently of your bundled snapshot. Keep the same source across discovery, review and installation. The legacy hub uses the bundled catalog unless given --dir or explicit --online. Package checks do not update Core.
+The 52 packages include three active starters and 49 optional packages. Use --offline for an explicit snapshot, --dir PATH for a local export, or --online to request the public catalog. The online catalog can change independently of your bundled snapshot. Keep the same source across discovery, review and installation. The legacy hub uses the bundled catalog unless given --dir or explicit --online. Package checks do not update Core.
 
 ## From 0.6 or 0.7
 
 Test in a separate project copy. Keep your old folder as a backup. Use the new tools, docs, catalog, package.json, launchers and lybrary.md together. Transfer your packages, memory, index.md and versions.json as a set. Preserve any custom referenced project files. Run node . validate and node . list before switching. Review project instructions before using init.
+
+## Get new packages on an existing project
+
+Older snapshots of Core 1.1.1 include 25 packages. Use the public catalog from the project root to get a newer package without upgrading Core. This requires network access. Keep the same source for all three steps.
+
+    node ./lybrary find "make my landing page less generic" --online
+    node ./lybrary inspect anti-slop --online
+    node ./lybrary install anti-slop --online --dry-run
+
+Read the [package Markdown](https://lybrary.ai/packages/lybrary/anti-slop/) and confirm the publisher, version and files. After approval, omit `--dry-run` to install. Review the installed copy, then enable it with `node ./lybrary enable anti-slop`. For offline use, extract the [catalog ZIP](https://lybrary.ai/Lybrary-Catalog-52.zip) and replace `--online` with `--dir PATH` pointing to its catalog folder.
+
+Anti-Slop and Design Director together cost 1,758 estimated tokens. Retrieve them separately or use `node ./lybrary context "anti slop design director" --budget 2000 --json` when both are active.

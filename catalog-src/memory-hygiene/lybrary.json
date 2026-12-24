@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/memory-hygiene",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Audit accumulated project notes for duplicates, stale claims and conflicts and propose reversible cleanup.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "duplicate notes",
+    "stale memory",
+    "superseded decision",
+    "conflicting notes",
+    "history preservation",
+    "clean up memory",
+    "deduplicate notes"
+  ],
+  "use_when": [
+    "Reconcile overlapping decisions across project notes",
+    "Plan a reversible cleanup of old project memory"
+  ],
+  "avoid_when": [
+    "Delete or rewrite history",
+    "Validate the current checkout before resuming"
+  ]
+}

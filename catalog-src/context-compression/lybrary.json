@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/context-compression",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Compress a conversation to a budget while preserving constraints, conflicting evidence and the cost of omissions.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "chat digest",
+    "context window",
+    "word budget",
+    "lossy summary",
+    "fidelity check",
+    "summarize conversation",
+    "condense thread"
+  ],
+  "use_when": [
+    "Fit a long exchange into a smaller context window",
+    "Keep decisions and unresolved contradictions visible in a short brief"
+  ],
+  "avoid_when": [
+    "Save a project checkpoint",
+    "Produce a verbatim transcript"
+  ]
+}

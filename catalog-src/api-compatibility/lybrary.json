@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/api-compatibility",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Compare old and new wire contracts against existing consumer behavior in each rollout direction.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "wire format",
+    "consumer compatibility",
+    "enum decoding",
+    "omitted fields",
+    "request validation",
+    "breaking change",
+    "backward compatible",
+    "response schema",
+    "old clients"
+  ],
+  "use_when": [
+    "Review a contract diff against deployed clients",
+    "Check mixed client and server versions during rollout"
+  ],
+  "avoid_when": [
+    "Design an unrelated new API",
+    "Assess source compatibility alone"
+  ]
+}

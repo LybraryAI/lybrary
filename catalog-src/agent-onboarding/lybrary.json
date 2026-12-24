@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/agent-onboarding",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Orient a new contributor with a short project reading route and a safe first exercise grounded in local evidence.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "new contributor",
+    "project orientation",
+    "reading order",
+    "architecture walkthrough",
+    "first exercise",
+    "newcomer",
+    "orient",
+    "first day"
+  ],
+  "use_when": [
+    "Introduce an unfamiliar repository to a new agent",
+    "Teach a project convention through a read-only example"
+  ],
+  "avoid_when": [
+    "Resume an existing checkpoint",
+    "Install or configure an agent"
+  ]
+}

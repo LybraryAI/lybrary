@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/rag-engineering",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Trace unsupported RAG answers through ingestion, retrieval, reranking, context assembly and generation.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "retrieval augmented generation",
+    "RAG",
+    "chunking",
+    "recall at k",
+    "reranker",
+    "context truncation",
+    "grounded answers",
+    "access filters",
+    "retrieval pipeline",
+    "missing citation",
+    "vector search"
+  ],
+  "use_when": [
+    "Diagnose missing citations despite a relevant indexed passage",
+    "Compare retrieval quality and abstention across access scopes"
+  ],
+  "avoid_when": [
+    "Tune a standalone writing prompt",
+    "Build or refresh a live index"
+  ]
+}

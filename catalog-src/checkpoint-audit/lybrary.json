@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/checkpoint-audit",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Check a checkpoint against the current branch, working changes and test evidence before resuming.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "checkpoint",
+    "stale handoff",
+    "branch drift",
+    "working tree",
+    "test scope"
+  ],
+  "use_when": [
+    "Check whether a previous session's next step is still safe",
+    "Reconcile a reported test pass with later edits"
+  ],
+  "avoid_when": [
+    "Save a checkpoint",
+    "Resume implementation"
+  ]
+}

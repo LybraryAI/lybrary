@@ -720,6 +720,936 @@
       "avoid_when": [
         "marketing campaigns"
       ]
+    },
+    {
+      "id": "lybrary/agent-onboarding",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Orient a new contributor with a short project reading route and a safe first exercise grounded in local evidence.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--agent-onboarding-1.0.0.zip",
+      "bytes": 4677,
+      "sha256": "7e1c97a6894a1686ced37635f3f51ade502e1a3efd3d3c70d751b2d0b250dbcc",
+      "keywords": [
+        "new contributor",
+        "project orientation",
+        "reading order",
+        "architecture walkthrough",
+        "first exercise",
+        "newcomer",
+        "orient",
+        "first day"
+      ],
+      "use_when": [
+        "Introduce an unfamiliar repository to a new agent",
+        "Teach a project convention through a read-only example"
+      ],
+      "avoid_when": [
+        "Resume an existing checkpoint",
+        "Install or configure an agent"
+      ]
+    },
+    {
+      "id": "lybrary/agent-peer-review",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Independently check an agent deliverable against the user’s acceptance criteria and look for counterexamples.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--agent-peer-review-1.0.0.zip",
+      "bytes": 4447,
+      "sha256": "a7d715ca484b54e90f505fe69b36fc7150438409af7e0142ea566b21c4bec42d",
+      "keywords": [
+        "peer review",
+        "agent output",
+        "acceptance criteria",
+        "counterexample",
+        "evidence",
+        "second opinion",
+        "check another agent",
+        "independent audit"
+      ],
+      "use_when": [
+        "Check a generated report before accepting it",
+        "Verify an agent’s completion claims against the actual patch"
+      ],
+      "avoid_when": [
+        "Rewrite the deliverable",
+        "Run a test suite"
+      ]
+    },
+    {
+      "id": "lybrary/ai-evaluation",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Design reproducible end-to-end agent benchmarks with paired baselines, leakage controls and cost reporting.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--ai-evaluation-1.0.0.zip",
+      "bytes": 4812,
+      "sha256": "527bc0b4430454420445a1c6b79f03f694a27ce1bd95181ebd316474ace7af8d",
+      "keywords": [
+        "agent benchmark",
+        "tool use",
+        "task success",
+        "evaluation leakage",
+        "paired trials",
+        "token usage",
+        "grading rubric",
+        "agent evaluation",
+        "ablation",
+        "baseline"
+      ],
+      "use_when": [
+        "Compare agent workflows on held-out tasks with fresh sessions",
+        "Audit a benchmark for contamination or missing costs"
+      ],
+      "avoid_when": [
+        "Compare wording of two isolated prompts",
+        "Launch live agent trials"
+      ]
+    },
+    {
+      "id": "lybrary/anti-slop",
+      "publisher": "LybraryAI",
+      "version": "1.1.0",
+      "type": "skill",
+      "description": "Replace generic website layouts and copy with distinctive art direction and working product evidence.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--anti-slop-1.1.0.zip",
+      "bytes": 7377,
+      "sha256": "0636006b3d0d3bb2cabe9908dfcef3c99aeddbca16b8d62836c66376219396bb",
+      "keywords": [
+        "generic website",
+        "AI slop",
+        "cookie cutter",
+        "template",
+        "bland",
+        "generic landing page",
+        "stock copy",
+        "decorative UI",
+        "repetitive cards",
+        "polish",
+        "redesign",
+        "distinctive web design",
+        "generic layouts",
+        "art direction for redesign"
+      ],
+      "use_when": [
+        "Make this page feel less AI generated",
+        "Replace empty marketing language with a product demonstration",
+        "Remove interchangeable visual clichés"
+      ],
+      "avoid_when": [
+        "Diagnose layout overflow",
+        "Choose a color palette from scratch"
+      ]
+    },
+    {
+      "id": "lybrary/api-compatibility",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Compare old and new wire contracts against existing consumer behavior in each rollout direction.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--api-compatibility-1.0.0.zip",
+      "bytes": 4357,
+      "sha256": "74932ce328fecf9c85a55b96593498d7a08d6af87c95288c2af9a25c8c0b1234",
+      "keywords": [
+        "wire format",
+        "consumer compatibility",
+        "enum decoding",
+        "omitted fields",
+        "request validation",
+        "breaking change",
+        "backward compatible",
+        "response schema",
+        "old clients"
+      ],
+      "use_when": [
+        "Review a contract diff against deployed clients",
+        "Check mixed client and server versions during rollout"
+      ],
+      "avoid_when": [
+        "Design an unrelated new API",
+        "Assess source compatibility alone"
+      ]
+    },
+    {
+      "id": "lybrary/architecture-review",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Review existing module boundaries using dependency direction, change history and ownership of rules.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--architecture-review-1.0.0.zip",
+      "bytes": 4805,
+      "sha256": "23278f433e872f9a9aecee16466129cd5854f49cd7b3a638bc93017a4b0fe540",
+      "keywords": [
+        "module coupling",
+        "dependency direction",
+        "change coupling",
+        "cyclic imports",
+        "shared schema",
+        "cohesion",
+        "dependency inversion",
+        "module boundaries",
+        "circular dependency"
+      ],
+      "use_when": [
+        "Assess whether two modules should merge or expose a narrower contract",
+        "Review a dependency cycle against actual change history"
+      ],
+      "avoid_when": [
+        "Design tenant isolation for a new SaaS application",
+        "Rewrite a codebase automatically"
+      ]
+    },
+    {
+      "id": "lybrary/cache-invalidation",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "knowledge",
+      "description": "Distinguish stale cache fills, incomplete eviction and missing key dimensions after an update.",
+      "license": "MIT",
+      "entry": "reference.md",
+      "files": [
+        "LICENSE",
+        "lybrary.json",
+        "reference.md"
+      ],
+      "filename": "lybrary--cache-invalidation-1.0.0.zip",
+      "bytes": 3982,
+      "sha256": "50b6d783c0cded0128d540888ce726be63296e705d7bb5363f0881e0e6ec1809",
+      "keywords": [
+        "stale data",
+        "eviction",
+        "cache key",
+        "invalidation",
+        "race condition",
+        "freshness",
+        "outdated value"
+      ],
+      "use_when": [
+        "Trace why a previous value reappears after refresh",
+        "Diagnose inconsistent reads across cache layers"
+      ],
+      "avoid_when": [
+        "Change a database schema",
+        "Increase storage capacity"
+      ]
+    },
+    {
+      "id": "lybrary/checkpoint-audit",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Check a checkpoint against the current branch, working changes and test evidence before resuming.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--checkpoint-audit-1.0.0.zip",
+      "bytes": 4216,
+      "sha256": "4799c8aec64647eab328e73f3fc02b0ef27fea0566ba4e122c85253145583c6a",
+      "keywords": [
+        "checkpoint",
+        "stale handoff",
+        "branch drift",
+        "working tree",
+        "test scope"
+      ],
+      "use_when": [
+        "Check whether a previous session's next step is still safe",
+        "Reconcile a reported test pass with later edits"
+      ],
+      "avoid_when": [
+        "Save a checkpoint",
+        "Resume implementation"
+      ]
+    },
+    {
+      "id": "lybrary/context-compression",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Compress a conversation to a budget while preserving constraints, conflicting evidence and the cost of omissions.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--context-compression-1.0.0.zip",
+      "bytes": 4475,
+      "sha256": "93c8d711a6265e705cc72083edd8d4f572aa8cac127c06284769d8599baeb0f3",
+      "keywords": [
+        "chat digest",
+        "context window",
+        "word budget",
+        "lossy summary",
+        "fidelity check",
+        "summarize conversation",
+        "condense thread"
+      ],
+      "use_when": [
+        "Fit a long exchange into a smaller context window",
+        "Keep decisions and unresolved contradictions visible in a short brief"
+      ],
+      "avoid_when": [
+        "Save a project checkpoint",
+        "Produce a verbatim transcript"
+      ]
+    },
+    {
+      "id": "lybrary/design-director",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Choose an art direction for a web interface and translate it into repeatable visual rules.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--design-director-1.0.0.zip",
+      "bytes": 4205,
+      "sha256": "534b9217a08ed1626102543fbac9c8817fee0b20680392f556a6f9d08d873a41",
+      "keywords": [
+        "art direction",
+        "visual language",
+        "brand identity",
+        "mood",
+        "creative direction",
+        "typography",
+        "style guide"
+      ],
+      "use_when": [
+        "Choose a design direction before implementation",
+        "Compare visual concepts for a new interface"
+      ],
+      "avoid_when": [
+        "Fix an isolated CSS bug",
+        "Review an existing marketing page for clichés"
+      ]
+    },
+    {
+      "id": "lybrary/experiment-readout",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Check A/B test allocation and denominators before interpreting effects, uncertainty and guardrails.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--experiment-readout-1.0.0.zip",
+      "bytes": 4501,
+      "sha256": "6da67062af6b8e8fb5caeef1833a7628c6a89f0c0b1f2227101be22d0788ec28",
+      "keywords": [
+        "A/B test",
+        "randomization",
+        "sample ratio mismatch",
+        "guardrails",
+        "conversion lift",
+        "variant",
+        "split test",
+        "treatment",
+        "control group"
+      ],
+      "use_when": [
+        "Review a supplied controlled experiment against its planned decision rule."
+      ],
+      "avoid_when": [
+        "Define a KPI or infer causation from an observational trend."
+      ]
+    },
+    {
+      "id": "lybrary/failure-memory",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Draft a reusable failure record with a narrow scope, evidence and a precise condition for retry or retirement.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--failure-memory-1.0.0.zip",
+      "bytes": 4792,
+      "sha256": "78af37d0d85b7d3ab83dd18cbd33ee4321ace1c62db87b4674416ace4c850c24",
+      "keywords": [
+        "failed attempt",
+        "negative result",
+        "retry condition",
+        "invalidation",
+        "reproduction",
+        "avoid repeating mistakes",
+        "prior failure"
+      ],
+      "use_when": [
+        "Capture why an attempted fix failed",
+        "Decide whether an earlier failure applies to a new attempt"
+      ],
+      "avoid_when": [
+        "Run a reproduction",
+        "Declare a permanent ban from one failure"
+      ]
+    },
+    {
+      "id": "lybrary/feedback-triage",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Group support tickets by blocked task and count independent accounts without exposing personal details.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--feedback-triage-1.0.0.zip",
+      "bytes": 4173,
+      "sha256": "0c0628fb6d90402e6081f6dfe2c452d4ab3a20c291f57dfed8de129ec4bfb8dd",
+      "keywords": [
+        "support tickets",
+        "customer feedback",
+        "duplicate requests",
+        "account reach"
+      ],
+      "use_when": [
+        "Assess recurring product problems across a support queue."
+      ],
+      "avoid_when": [
+        "Respond to a customer or estimate population prevalence."
+      ]
+    },
+    {
+      "id": "lybrary/first-principles",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Separate hard constraints from conventions and assumptions, then derive a quantitative bound for a decision.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--first-principles-1.0.0.zip",
+      "bytes": 4433,
+      "sha256": "36723a1e65ab57917bdddebae7d3c402bdb524a8bf1b16d9b50982644f867b93",
+      "keywords": [
+        "first principles",
+        "capacity planning",
+        "lower bound",
+        "assumptions",
+        "sensitivity",
+        "derive",
+        "feasibility"
+      ],
+      "use_when": [
+        "Check whether a target is feasible",
+        "Challenge a design convention with arithmetic"
+      ],
+      "avoid_when": [
+        "Provide an empirical benchmark",
+        "Override an approved requirement"
+      ]
+    },
+    {
+      "id": "lybrary/flaky-test",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Isolate intermittent test failures with matched runs that vary one condition at a time.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--flaky-test-1.0.0.zip",
+      "bytes": 4223,
+      "sha256": "4f8ff757075c0f4c7461ffed5ad48ffa879191fd52c7c06149192469065f4e24",
+      "keywords": [
+        "test order",
+        "random seed",
+        "worker isolation",
+        "intermittent failure",
+        "CI rerun",
+        "flakiness",
+        "passes locally"
+      ],
+      "use_when": [
+        "Compare inconsistent test outcomes on the same revision",
+        "Investigate shared fixtures or order dependence"
+      ],
+      "avoid_when": [
+        "Diagnose a deterministic build failure",
+        "Automatically retry a failing suite"
+      ]
+    },
+    {
+      "id": "lybrary/founder-advisor",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Identify the binding constraint on a founder’s near-term goal and propose one decision-changing test with a falsifier.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--founder-advisor-1.0.0.zip",
+      "bytes": 4732,
+      "sha256": "7658137acf0cf6ebf52d8eae72a3c35da3ea8e5b830cca1ce1d7c6edfb02012f",
+      "keywords": [
+        "founder",
+        "business bottleneck",
+        "activation",
+        "unit economics",
+        "experiment design",
+        "paying customers",
+        "business growth",
+        "founder constraint"
+      ],
+      "use_when": [
+        "Choose between acquisition and onboarding work",
+        "Prioritize one experiment under a tight budget"
+      ],
+      "avoid_when": [
+        "Generate a generic startup checklist",
+        "Contact prospects or spend money"
+      ]
+    },
+    {
+      "id": "lybrary/memory-hygiene",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Audit accumulated project notes for duplicates, stale claims and conflicts and propose reversible cleanup.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--memory-hygiene-1.0.0.zip",
+      "bytes": 4566,
+      "sha256": "5a4c7c7511ff84d733f284efe180b545b302597913d2466c0bbf7cbebe5b2736",
+      "keywords": [
+        "duplicate notes",
+        "stale memory",
+        "superseded decision",
+        "conflicting notes",
+        "history preservation",
+        "clean up memory",
+        "deduplicate notes"
+      ],
+      "use_when": [
+        "Reconcile overlapping decisions across project notes",
+        "Plan a reversible cleanup of old project memory"
+      ],
+      "avoid_when": [
+        "Delete or rewrite history",
+        "Validate the current checkout before resuming"
+      ]
+    },
+    {
+      "id": "lybrary/metric-definition",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Turn a product KPI into a counting rule and check it against a tiny worked dataset.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--metric-definition-1.0.0.zip",
+      "bytes": 4106,
+      "sha256": "8c3d94c519f58ba267fda68cdb88d57ba8e248a5a04063b8f867f9d405202582",
+      "keywords": [
+        "KPI",
+        "cohort eligibility",
+        "event deduplication",
+        "activation rate"
+      ],
+      "use_when": [
+        "Specify a product metric before implementation or reconcile competing counts."
+      ],
+      "avoid_when": [
+        "Interpret a randomized experiment or estimate causal impact."
+      ]
+    },
+    {
+      "id": "lybrary/parallel-work",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Plan simultaneous work on one feature with exclusive file ownership, shared contracts and integration checks.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--parallel-work-1.0.0.zip",
+      "bytes": 4313,
+      "sha256": "88f1ba24ba3b6b11f7b02a06497446b165766b3179b0082da09d09224d5bd1ac",
+      "keywords": [
+        "parallel agents",
+        "ownership",
+        "shared contract",
+        "merge order",
+        "collision"
+      ],
+      "use_when": [
+        "Split a single feature across agents",
+        "Resolve overlapping work before integration"
+      ],
+      "avoid_when": [
+        "Launch agents or merge branches",
+        "Divide a change confined to one shared file"
+      ]
+    },
+    {
+      "id": "lybrary/performance-diagnosis",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Locate performance bottlenecks with critical paths, resource profiles and matched workload comparisons.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--performance-diagnosis-1.0.0.zip",
+      "bytes": 4652,
+      "sha256": "dca252b5aa44c3189fd2b789e476df1d066adc96148ead060e3c1c4b1d42a6dd",
+      "keywords": [
+        "latency regression",
+        "critical path",
+        "p95",
+        "CPU profile",
+        "queue wait",
+        "throughput",
+        "saturation",
+        "slow request",
+        "bottleneck"
+      ],
+      "use_when": [
+        "Explain why tail latency rose despite flat CPU usage",
+        "Choose which span to optimize from overlapping traces"
+      ],
+      "avoid_when": [
+        "Isolate a deterministic functional failure",
+        "Run a load test"
+      ]
+    },
+    {
+      "id": "lybrary/pre-mortem",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Anticipate specific failure chains and define early signals, intervention thresholds and owners.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--pre-mortem-1.0.0.zip",
+      "bytes": 4398,
+      "sha256": "499a1228f98f3815868aac1a4ed1f5b30913eef3f5138fc98f7588f0d1cb5dda",
+      "keywords": [
+        "pre-mortem",
+        "failure chain",
+        "leading indicator",
+        "trigger",
+        "contingency",
+        "premortem",
+        "future risks"
+      ],
+      "use_when": [
+        "Stress-test a launch before committing",
+        "Identify when a team should intervene"
+      ],
+      "avoid_when": [
+        "Diagnose an incident that already happened",
+        "Trigger an operational response"
+      ]
+    },
+    {
+      "id": "lybrary/project-map",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Trace one user action through an unfamiliar repository to storage and tests with file and symbol references.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--project-map-1.0.0.zip",
+      "bytes": 4164,
+      "sha256": "34f0e2b2d39a9dc1f1a595a9d082317ee2d223359f749b1ce84478ba52f16077",
+      "keywords": [
+        "repository orientation",
+        "user flow",
+        "call path",
+        "persistence",
+        "test coverage",
+        "codebase",
+        "button handler"
+      ],
+      "use_when": [
+        "Locate the code behind a user action",
+        "Find where a value is saved and which tests exercise it"
+      ],
+      "avoid_when": [
+        "Inventory every directory",
+        "Execute the application or implement changes"
+      ]
+    },
+    {
+      "id": "lybrary/rag-engineering",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Trace unsupported RAG answers through ingestion, retrieval, reranking, context assembly and generation.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--rag-engineering-1.0.0.zip",
+      "bytes": 4859,
+      "sha256": "1ea7cbcf5d77a38ed852a8684407884361f9da6453930d472a188eaa4f6c382a",
+      "keywords": [
+        "retrieval augmented generation",
+        "RAG",
+        "chunking",
+        "recall at k",
+        "reranker",
+        "context truncation",
+        "grounded answers",
+        "access filters",
+        "retrieval pipeline",
+        "missing citation",
+        "vector search"
+      ],
+      "use_when": [
+        "Diagnose missing citations despite a relevant indexed passage",
+        "Compare retrieval quality and abstention across access scopes"
+      ],
+      "avoid_when": [
+        "Tune a standalone writing prompt",
+        "Build or refresh a live index"
+      ]
+    },
+    {
+      "id": "lybrary/retry-safety",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "knowledge",
+      "description": "Decide whether a timed-out write could duplicate an effect and what evidence permits a retry.",
+      "license": "MIT",
+      "entry": "reference.md",
+      "files": [
+        "LICENSE",
+        "lybrary.json",
+        "reference.md"
+      ],
+      "filename": "lybrary--retry-safety-1.0.0.zip",
+      "bytes": 3967,
+      "sha256": "51b23f369cf300f388c32177259bb8b6f4984174a197a168a3a8b6dc7106bac2",
+      "keywords": [
+        "idempotency key",
+        "lost response",
+        "duplicate write",
+        "replay",
+        "timeout",
+        "timed out",
+        "side effects"
+      ],
+      "use_when": [
+        "Determine whether a failed request can be retried safely",
+        "Check duplicate submissions after a network failure"
+      ],
+      "avoid_when": [
+        "Rerun flaky tests",
+        "Tune read performance"
+      ]
+    },
+    {
+      "id": "lybrary/schema-migration",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Plan a staged data migration while old and new application versions share writes.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--schema-migration-1.0.0.zip",
+      "bytes": 4224,
+      "sha256": "5d3bdcc0e6d9624ce13c1bc8221ec1db146c6f1393f6dfb4d477cc1196f552eb",
+      "keywords": [
+        "backfill",
+        "schema change",
+        "mixed versions",
+        "write drift",
+        "cutover",
+        "database column",
+        "dual writes"
+      ],
+      "use_when": [
+        "Move live data between representations during a rolling deployment",
+        "Review backfill races and rollback safety"
+      ],
+      "avoid_when": [
+        "Tune a slow query",
+        "Execute database changes"
+      ]
+    },
+    {
+      "id": "lybrary/scope-guardian",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "skill",
+      "description": "Separate requested outcomes from necessary dependencies and optional changes while keeping authorized work moving.",
+      "license": "MIT",
+      "entry": "SKILL.md",
+      "files": [
+        "LICENSE",
+        "SKILL.md",
+        "lybrary.json"
+      ],
+      "filename": "lybrary--scope-guardian-1.0.0.zip",
+      "bytes": 4410,
+      "sha256": "68e0c2e29ef18c4368e0cfbf39cf051882e80e44b110c1d10966d84b0e223e7d",
+      "keywords": [
+        "scope creep",
+        "authorization",
+        "dependencies",
+        "change request",
+        "blocked work",
+        "out of scope",
+        "unrequested edits",
+        "overreach"
+      ],
+      "use_when": [
+        "Review an expanding implementation plan",
+        "Identify work that can proceed while a decision is pending"
+      ],
+      "avoid_when": [
+        "Execute the plan",
+        "Estimate staffing costs"
+      ]
+    },
+    {
+      "id": "lybrary/time-boundaries",
+      "publisher": "LybraryAI",
+      "version": "1.0.0",
+      "type": "knowledge",
+      "description": "Classify events at local midnight, daylight saving transitions and reporting cutoffs.",
+      "license": "MIT",
+      "entry": "reference.md",
+      "files": [
+        "LICENSE",
+        "lybrary.json",
+        "reference.md"
+      ],
+      "filename": "lybrary--time-boundaries-1.0.0.zip",
+      "bytes": 3889,
+      "sha256": "2f7483ebcf20af75cb3ae521512b644ef6d15b74f15938a8104de12de4e9e37f",
+      "keywords": [
+        "time zone",
+        "timezone",
+        "DST",
+        "calendar day",
+        "midnight",
+        "elapsed hours",
+        "UTC",
+        "late arrivals"
+      ],
+      "use_when": [
+        "Explain a missing or repeated hour",
+        "Compare daily reports across clocks"
+      ],
+      "avoid_when": [
+        "Define product eligibility",
+        "Optimize query latency"
+      ]
     }
   ]
 }

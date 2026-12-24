@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/performance-diagnosis",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Locate performance bottlenecks with critical paths, resource profiles and matched workload comparisons.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "latency regression",
+    "critical path",
+    "p95",
+    "CPU profile",
+    "queue wait",
+    "throughput",
+    "saturation",
+    "slow request",
+    "bottleneck"
+  ],
+  "use_when": [
+    "Explain why tail latency rose despite flat CPU usage",
+    "Choose which span to optimize from overlapping traces"
+  ],
+  "avoid_when": [
+    "Isolate a deterministic functional failure",
+    "Run a load test"
+  ]
+}

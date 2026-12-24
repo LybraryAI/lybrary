@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/project-map",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "skill",
+  "description": "Trace one user action through an unfamiliar repository to storage and tests with file and symbol references.",
+  "entry": "SKILL.md",
+  "license": "MIT",
+  "files": [
+    "SKILL.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "repository orientation",
+    "user flow",
+    "call path",
+    "persistence",
+    "test coverage",
+    "codebase",
+    "button handler"
+  ],
+  "use_when": [
+    "Locate the code behind a user action",
+    "Find where a value is saved and which tests exercise it"
+  ],
+  "avoid_when": [
+    "Inventory every directory",
+    "Execute the application or implement changes"
+  ]
+}

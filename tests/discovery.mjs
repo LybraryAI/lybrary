@@ -16,7 +16,7 @@ function run(cmd,ok=true){
 try{
  fs.cpSync(new URL('../lybrary/',import.meta.url),root,{recursive:true})
  const items=run('search')
- assert.equal(items.length,25)
+ assert.equal(items.length,52)
  for(const r of items){
   const data=run('inspect '+r.id)
   assert.equal(data.sha256,r.sha256)

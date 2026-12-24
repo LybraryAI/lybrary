@@ -24,7 +24,7 @@ try{
  }
  const config=JSON.parse(read('lybrary/docs/reference.md').split('\x60\x60\x60json\n')[1].split('\n')[0])
  eq(data('config'),config)
- eq(data('search').length,25)
+ eq(data('search').length,52)
  eq(data('list').length,3)
  eq(data('find','changelog')[0].id,'lybrary/release-notes')
  eq(data('inspect','release-notes').id,'lybrary/release-notes')

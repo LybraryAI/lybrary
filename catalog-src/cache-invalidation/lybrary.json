@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "lybrary/cache-invalidation",
+  "publisher": "LybraryAI",
+  "version": "1.0.0",
+  "type": "knowledge",
+  "description": "Distinguish stale cache fills, incomplete eviction and missing key dimensions after an update.",
+  "entry": "reference.md",
+  "license": "MIT",
+  "files": [
+    "reference.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "stale data",
+    "eviction",
+    "cache key",
+    "invalidation",
+    "race condition",
+    "freshness",
+    "outdated value"
+  ],
+  "use_when": [
+    "Trace why a previous value reappears after refresh",
+    "Diagnose inconsistent reads across cache layers"
+  ],
+  "avoid_when": [
+    "Change a database schema",
+    "Increase storage capacity"
+  ]
+}

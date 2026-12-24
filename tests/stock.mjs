@@ -15,7 +15,7 @@ try{
  fs.cpSync(new URL('../lybrary/',import.meta.url),p('lybrary'),{recursive:true})
 
  const entries=data('search','--offline')
- eq(entries.length,25)
+ eq(entries.length,52)
  for(const item of entries){
   const report=data('inspect',item.id,'--offline')
   eq([report.id,report.sha256,report.integrity],[item.id,item.sha256,'verified against catalog'])
